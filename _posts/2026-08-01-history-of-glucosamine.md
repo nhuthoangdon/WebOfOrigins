@@ -60,6 +60,10 @@ sources:
 <h4>Current Significance</h4>
 <p>As of present, glucosamine remains one of the most widely used joint health supplements globally, available in both sulfate and hydrochloride forms and most commonly formulated in combination with chondroitin sulfate. Its popularity continues amid growing demand for joint health products in aging populations. However, clinical evidence regarding its efficacy remains mixed, with conclusions varying across clinical trials, systematic reviews, and recommendations from different medical organisations.</p>
 
+<hr>
+
 <p class="sub-text editorial-note"><i>This article was written using publicly available information and the sources listed below, with AI assistance for research and verification.</i></p>
 
-<a class="cta-link" href="/insights/dietary-supplements/glucosamine-effectiveness"><b>⟶ NEXT:</b> Glucosamine’s effectiveness based on clinical evidence and current literature.</a>
+<hr>
+
+<a class="cta-link" href="/insights/dietary-supplements/glucosamine-effectiveness"><b>⟶ NEXT:</b> Glucosamine’s effectiveness based on clinical evidence and current literature</a>

@@ -123,9 +123,11 @@ sources:
 
 <hr>
 
-<p class="sub-text"><i>※ Lequesne Index: a questionnaire used by clinicians to assess the severity of osteoarthritis in the hip or knee, based on criteria such as pain and discomfort, walking distance, and daily activities.</i></p>
-<p class="sub-text"><i>† WOMAC Index: a widely used and validated self-evaluation questionnaire for assessing pain, stiffness, and physical function in patients with hip or knee osteoarthritis.</i></p>
-<p class="sub-text"><i>‡ When performing a search query using “condition/disease = osteoarthritis,” “other term = joint pain,” and “intervention/treatment = glucosamine,” 45 relevant results were returned.</i></p>
+<div class="footnote">
+  <p><i>※ Lequesne Index: a questionnaire used by clinicians to assess the severity of osteoarthritis in the hip or knee, based on criteria such as pain and discomfort, walking distance, and daily activities.</i></p>
+  <p><i>† WOMAC Index: a widely used and validated self-evaluation questionnaire for assessing pain, stiffness, and physical function in patients with hip or knee osteoarthritis.</i></p>
+  <p><i>‡ When performing a search query using “condition/disease = osteoarthritis,” “other term = joint pain,” and “intervention/treatment = glucosamine,” 45 relevant results were returned.</i></p>
+</div>
 
 <hr>
 

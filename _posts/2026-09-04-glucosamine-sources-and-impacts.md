@@ -69,7 +69,7 @@ sources:
 <p><b>● Environmental Costs of the Manufacturing Process:</b> Chitin extraction and glucosamine production require strong acids and bases and generate substantial amounts of wastewater, adding environmental costs to the manufacturing process.</p>
 
 
-<p>ℹ <b>You might want to avoid krill-derived products:</b> Antarctic krill processing byproducts from the pigment (astaxanthin) and krill oil industries can also be utilised for chitin extraction. These byproducts provide a high-yield, clean, consistent, and relatively low-mineral raw material for chitin production. However, Antarctic krill is a highly contentious source from an environmental perspective, with krill fisheries facing concerns related to overfishing, illegal and unregulated fishing, and climate change. Antarctic krill are a crucial component of Antarctic ecosystems and serve as a major food source for many marine predators, making them an important link in the Antarctic food web. Although regulatory management measures are in place, compliance and catch limits are not always guaranteed [6]. Since the 2000s, annual Antarctic krill catches have shown a continuing upward trend. As of 2025, Norway, China, South Korea, Chile, and Ukraine accounted for 100% of the reported Antarctic krill catch [7].</p>
+> <p>ℹ <b> You might want to avoid krill-derived products:</b> Antarctic krill processing byproducts from the pigment (astaxanthin) and krill oil industries can also be utilised for chitin extraction. These byproducts provide a high-yield, clean, consistent, and relatively low-mineral raw material for chitin production. However, Antarctic krill is a highly contentious source from an environmental perspective, with krill fisheries facing concerns related to overfishing, illegal and unregulated fishing, and climate change. Antarctic krill are a crucial component of Antarctic ecosystems and serve as a major food source for many marine predators, making them an important link in the Antarctic food web. Although regulatory management measures are in place, compliance and catch limits are not always guaranteed [6]. Since the 2000s, annual Antarctic krill catches have shown a continuing upward trend. As of 2025, Norway, China, South Korea, Chile, and Ukraine accounted for 100% of the reported Antarctic krill catch [7].</p>
 
 <h4>🧫 Fungi-derived glucosamine</h4>
 <p>Glucosamine can also be made from chitin extracted from the cell walls of filamentous fungi, which has the same chemical structure as chitin from shellfish. Fungal chitin offers a more environmentally friendly, vegan-friendly, and allergy-free source of glucosamine. The production process involves fungal fermentation, in which manufacturers feed a specific fungal strain, most commonly <b><i>Aspergillus niger</i>*</b>, a nutrient-rich, plant-based sugar broth typically derived from corn or wheat. Once the fungi have grown into a dense, chitin-rich biomass, it is harvested and processed to extract and purify the chitin. The chitin can then undergo further processing, such as hydrolysis and crystallisation, to produce derivatives such as glucosamine or chitosan.</p>
@@ -128,15 +128,17 @@ sources:
 
 <hr>
 
-<p class="sub-text"><i><b>*Aspergillus niger</b> is a common dark brown to black, powdery filamentous fungus, also known as “black mold.” It is ubiquitous in the environment, particularly in air, soil, and decaying organic matter. The black, powdery mold commonly found on onion skins and necks is also most likely Aspergillus niger. In the environment, it can act as an opportunistic infectious agent and airborne allergen that may affect human health. Yet, it is also one of the most versatile microorganisms in biotechnology, particularly for the industrial production of citric acid.</i></p>
-
-<hr>
-
-<p class="post-meta"><b>⟶ READ NEXT:</b> <a class="cta-link" href="/insights/dietary-supplements/glucosamine-effectiveness">Glucosamine Effectiveness based on scientific literature</a></p>
+<div class="footnote">
+  <p><i><b>*Aspergillus niger</b> is a common dark brown to black, powdery filamentous fungus, also known as “black mold.” It is ubiquitous in the environment, particularly in air, soil, and decaying organic matter. The black, powdery mold commonly found on onion skins and necks is also most likely Aspergillus niger. In the environment, it can act as an opportunistic infectious agent and airborne allergen that may affect human health. Yet, it is also one of the most versatile microorganisms in biotechnology, particularly for the industrial production of citric acid.</i></p>
+</div>
 
 <hr>
 
 <p class="sub-text editorial-note"><i><b>*MINI DISCLAIMER*</b> This article draws on scientific and research literature and aims to present information about glucosamine sources, production methods, environmental impacts, and sustainability trade-offs as objectively as possible. It is intended solely for educational and informational purposes and should not be considered medical, environmental, or purchasing advice. Product sources and manufacturing practices can vary, and environmental impacts may differ between producers and production methods.
 </i></p>
+
+<hr>
+
+<p class="post-meta"><b>⟶ READ NEXT:</b> <a class="cta-link" href="/insights/dietary-supplements/glucosamine-effectiveness">Glucosamine Effectiveness based on scientific literature</a></p>
 
 
