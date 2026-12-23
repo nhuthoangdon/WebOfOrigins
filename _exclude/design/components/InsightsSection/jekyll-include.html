@@ -1,0 +1,49 @@
+{%- comment -%}
+Target: _includes/woo/insights.html. Shows the three newest posts, the same on every page.
+Fields: topic = series line, short_title = title, excerpt = summary, image and tags as they are.
+{%- endcomment -%}
+{%- capture arrow -%}<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10h12M11 5.5 15.5 10 11 14.5"></path></svg>{%- endcapture -%}
+<section class="woo-ins" id="insights" aria-labelledby="insights-h">
+  <div class="woo-ins-hd">
+    <h2 id="insights-h" class="woo-ins-h">Latest insights</h2>
+    <a href="/insights" class="woo-btn woo-btn-tertiary woo-btn-sm woo-ins-all"><span>All insights</span>{{ arrow }}</a>
+  </div>
+  {%- for post in site.posts limit: 1 -%}
+  {%- assign more = post.tags.size | minus: 3 -%}
+  <article class="woo-ins-feat">
+    <div class="woo-ins-feat-img"><img src="{{ post.image | relative_url }}" alt="{{ post.image_title | default: post.short_title | escape }}"></div>
+    <div class="woo-ins-feat-body">
+      <p class="woo-ins-series"><span class="woo-ins-label">Latest</span>{{ post.topic }}</p>
+      <h3 class="woo-ins-feat-title"><a href="{{ post.url | relative_url }}">{{ post.short_title }}</a></h3>
+      <p class="woo-ins-summary">{{ post.excerpt | strip_html }}</p>
+      <div class="woo-tags woo-ins-tags">
+        {%- for tag in post.tags limit: 3 -%}<a class="woo-tag" href="/browse-by-tags#{{ tag | slugify }}">{{ tag }}</a>{%- endfor -%}
+        {%- if more > 0 -%}<a class="woo-tag woo-tag-more" href="{{ post.url | relative_url }}" aria-label="{{ more }} more tags, see the article">+{{ more }} more</a>{%- endif -%}
+      </div>
+      <a href="{{ post.url | relative_url }}" class="woo-btn woo-btn-md woo-ins-read"><span>Read the article<span class="woo-sr">: {{ post.short_title }}</span></span>{{ arrow }}</a>
+    </div>
+    <a class="woo-art-read woo-ins-read-m" href="{{ post.url | relative_url }}" aria-label="Read the article {{ post.short_title | escape }}">Read the article{{ arrow }}</a>
+  </article>
+  {%- endfor -%}
+  <div class="woo-ins-g">
+    {%- for post in site.posts offset: 1 limit: 2 -%}
+    {%- assign more = post.tags.size | minus: 2 -%}
+    <article class="woo-art-c"><div class="woo-art">
+      <div class="woo-art-img"><img src="{{ post.image | relative_url }}" alt="{{ post.image_title | default: post.short_title | escape }}" loading="lazy"></div>
+      <div class="woo-art-body">
+        <p class="woo-art-series">{{ post.topic }}</p>
+        <h3 class="woo-art-title"><a href="{{ post.url | relative_url }}">{{ post.short_title }}</a></h3>
+        <div class="woo-tags">
+          {%- for tag in post.tags limit: 2 -%}<a class="woo-tag{% unless forloop.first %} woo-wide{% endunless %}" href="/browse-by-tags#{{ tag | slugify }}">{{ tag }}</a>{%- endfor -%}
+          {%- if more > 0 -%}<a class="woo-tag woo-tag-more woo-wide" href="{{ post.url | relative_url }}" aria-label="{{ more }} more tags, see the article">+{{ more }} more</a>{%- endif -%}
+          {%- assign more_narrow = post.tags.size | minus: 1 -%}
+          {%- if more_narrow > 0 -%}<a class="woo-tag woo-tag-more woo-narrow" href="{{ post.url | relative_url }}" aria-label="{{ more_narrow }} more tags, see the article">+{{ more_narrow }} more</a>{%- endif -%}
+        </div>
+        <a class="woo-icb" href="{{ post.url | relative_url }}" aria-label="Read {{ post.short_title | escape }}">{{ arrow }}</a>
+      </div>
+      <a class="woo-art-read" href="{{ post.url | relative_url }}" aria-label="Read the article {{ post.short_title | escape }}">Read the article{{ arrow }}</a>
+    </div></article>
+    {%- endfor -%}
+  </div>
+  <div class="woo-ins-all-m"><a href="/insights" class="woo-btn woo-btn-block"><span>All insights</span>{{ arrow }}</a></div>
+</section>

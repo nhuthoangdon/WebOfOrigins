@@ -1,0 +1,7 @@
+<!-- Put this first in <head>, before any stylesheet, so the page never flashes the wrong theme.
+     Uses the existing localStorage key "theme"; a first visit follows the system setting. -->
+<script>
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+var r=document.documentElement;r.setAttribute('data-theme',t);r.classList.toggle('light-mode',t==='light')})();
+</script>

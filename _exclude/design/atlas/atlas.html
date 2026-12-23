@@ -1,0 +1,49 @@
+<div id="atlas" class="woo-atlas" data-nodes="https://data.weboforigins.com/nodes.csv" data-edges="https://data.weboforigins.com/edges.csv">
+<section class="wrap intro" aria-labelledby="atlasTitle">
+  <p class="kicker">Explore Data</p>
+  <h1 id="atlasTitle">Pick a starting point and follow the links.</h1>
+  <p class="lead"><span id="introCount">Every entry and country</span>, from products to their impacts. Search, or <span class="only-wide">click any entry on the map</span><span class="only-phone">try a question below</span>.</p>
+</section>
+
+<section class="wrap" aria-label="Network explorer">
+<div class="explorer">
+  <div class="bar" role="search" aria-label="Find an entry">
+    <div class="find">
+      <form id="sf" class="woo-search" autocomplete="off"><label for="q" class="woo-sr">Search Web of Origins</label>
+        <span class="qw"><input id="q" type="search" placeholder="Search a product, material, industry or country" aria-controls="results" aria-describedby="resCount"><button type="button" class="qx" id="qx" aria-label="Clear search and selection" title="Clear" hidden><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l8 8M14 6l-8 8"/></svg></button></span><button type="submit">Trace it</button></form>
+      <ul id="results" hidden></ul>
+      <p id="resCount" class="woo-sr" aria-live="polite"></p>
+    </div>
+    <div class="start" id="start" role="group" aria-labelledby="startLb"><span class="lb" id="startLb">or start with</span></div>
+  </div>
+  <div class="body">
+    <div class="stage" id="stage">
+      <aside class="rail" id="rail" aria-label="Network tiers"></aside>
+      <div id="net" role="group" aria-label="Interactive network of material origins. For a keyboard route, use the search field or the Browse list below the map."></div>
+      <div id="vroute"></div>
+      <div class="mapctl" role="group" aria-label="Map view">
+        <div class="zgrp"><button type="button" id="zi" aria-label="Zoom in" title="Zoom in"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 10h11M10 4.5v11"/></svg></button><span aria-hidden="true"></span><button type="button" id="zo" aria-label="Zoom out" title="Zoom out"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 10h11"/></svg></button></div>
+        <button type="button" class="woo-icb" id="fit" aria-label="Fit to view" title="Fit to view"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/></svg></button>
+        <button type="button" class="woo-icb" id="reset" aria-label="Reset map: clear the selection and show the whole network" title="Reset map"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10a6 6 0 1 0 1.8-4.3"/><path d="M4 3.5v3.2h3.2"/></svg></button>
+      </div>
+      <div class="load" id="load">Loading the network…</div>
+      <div class="hint" id="hint"><span>Products at the top, impacts at the bottom, countries on the left · scroll to zoom, drag to pan, click an entry</span><button type="button" class="woo-icb" id="hintX" aria-label="Dismiss tip"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
+    </div>
+    <div class="legend">
+      <div id="legTrace" class="lt" aria-live="polite"></div>
+      <ul class="woo-legend" id="legend" aria-label="Legend"></ul>
+      <p class="src"><a href="/references" target="_blank" rel="noopener">References<span class="woo-sr"> (opens in a new tab)</span></a><span id="updated" hidden></span></p>
+    </div>
+    <aside class="dossier" id="dossier" aria-live="polite" aria-label="Details"></aside>
+  </div>
+</div>
+</section>
+
+<section class="wrap sec" id="browse" aria-labelledby="browseTitle">
+  <p class="kicker">Browse</p>
+  <h2 id="browseTitle">Find an entry by type</h2>
+  <div id="browseBody"></div>
+</section>
+
+<div id="stk" hidden><b id="stkN"></b><span id="stkK"></span></div>
+</div>
