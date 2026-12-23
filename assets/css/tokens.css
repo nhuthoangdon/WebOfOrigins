@@ -1,0 +1,225 @@
+/* Web of Origins — generated from tokens.json */
+:root, [data-theme="light"] {
+  --bg: #edeef7; /* Page ground: a cool lavender-blue white in light, a blue-black in dark. Body text (ink) 15.4:1 light, 14.9:1 dark. */
+  --panel: #f4f5fb; /* Raised panels: tool bars, card bodies, footer, floating cards. In light mode it sits midway between bg and the pure-white stage, so cards, the map frame and the stage inside it read as three distinct layers. */
+  --stage: #ffffff; /* The network stage and search field: the brightest (light, pure white) or deepest (dark) ground, so entry markers read at full strength. */
+  --ink: #17171f; /* Primary text and strong outlines (cards, primary search field) on bg, panel and stage. A cool near-black in light; a cool lavender-grey off-white in dark. */
+  --ink-muted: #4e5163; /* Secondary text and descriptions. At least 6.7:1 on bg, panel and stage in light, 6.8:1 in dark. */
+  --line: #cbcbd9; /* Hairline dividers between rows and sections only. Decorative, so below the 6:1 floor, but kept visible: at least 1.38:1 in light and 1.35:1 in dark on bg, panel and stage. Never the only edge of a control. */
+  --line-strong: #a0a3b2; /* Stronger divider for the top rule of grouped rows that carry a heading, such as the homepage trust rows (Curated, evidence-based data and its two siblings). Decorative, so below the 6:1 floor, but clearly stronger than line: at least 2.16:1 in light and 1.99:1 in dark on bg, panel and stage. Never the only edge of a control. */
+  --edge: #555869; /* Outline of controls that have no fill: chips, tags, icon buttons. At least 6.0:1 on bg, panel and stage in light, 6.6:1 in dark. */
+  --brand: #c9e73a; /* Brand lime. Fill of primary buttons, which are reserved for Explore Data, search (Trace it) and Support the project. Never text on a light ground (1.2:1), never decoration. In light mode it always gets the brand-edge outline. */
+  --brand-ink: #17171f; /* Text and icons on a brand fill. 12.7:1 light, 13.4:1 dark. */
+  --brand-edge: #17171f; /* Outline of a brand-filled button. Ink in light mode, so the lime button keeps a 15:1 edge on a light ground (lime alone is 1.2:1); lime in dark mode. */
+  --accent: #2c5701; /* Brand green in light, lime in dark: text links, small icons, list bullets, the logo mark. At least 7.3:1 on bg, panel and stage in light; 12:1 or more in dark. Distinct from node-source (green against teal) for normal and colorblind vision. */
+  --focus: var(--accent); /* Keyboard focus ring: 2px solid, 3px offset. */
+  --inverse-bg: var(--ink); /* Ground of inverted feature panels (Explore Data card, Ask AI band). Flips with the theme. */
+  --inverse-ink: var(--bg); /* Text on inverse-bg. */
+  --inverse-muted: #a2a5b7; /* Secondary text on inverse-bg. 7.2:1 light, 6.2:1 dark. */
+  --inverse-accent: #c9e73a; /* Links, bullets and focus on inverse-bg. 12.7:1 light; 6.7:1 dark, where it matches the light-mode accent. */
+  --inverse-edge: #a1a4b5; /* Control outlines on inverse-bg (7.2:1 light, 6.4:1 dark). */
+  --inverse-line: #383a4b; /* Hairlines on inverse-bg. */
+  --inverse-brand-edge: #c9e73a; /* Outline of a brand button sitting on inverse-bg. */
+  --inverse-brand: var(--brand); /* Primary button fill on inverse-bg. Lime in light; dark in dark, where the inverse panel is light and lime would barely separate from it (1.1:1). */
+  --inverse-brand-ink: var(--brand-ink); /* Text and icons on inverse-brand. 12.7:1 light, 13.4:1 dark. */
+  --bubble: #dadae6; /* Neutral fill for the user's question in Ask AI examples and chat illustrations, with ink text (12.8:1 light, 9.9:1 dark). A tint, so below the 6:1 floor (1.20:1 light, 1.50:1 dark against bg). Never a button color. */
+  --node-product: #363846; /* Circle markers and the tier label: products (tier 1). Neutral. At least 10.0:1 in light, 13.6:1 in dark. */
+  --node-ingredient: #1955b0; /* Hexagon markers and the tier label: ingredients (tier 2). Blue in both themes; lighter than node-industry so the two blues differ in lightness for colorblind readers. At least 6.1:1 in light, 10.0:1 in dark. */
+  --node-source: #03534c; /* Square markers and the tier label: sources and raw materials (tiers 3 and 4). Teal in both themes. At least 7.7:1 in light, 8.0:1 in dark. */
+  --node-industry: #3b1c74; /* Downward-triangle markers and the tier label: industries (tier 5). Violet in both themes (deep indigo in light); the darkest of the cool tiers. At least 11.3:1 in light, 6.2:1 in dark. */
+  --node-concern: #806b00; /* Diamond markers and the tier label: concerns (tier 6). Yellow: dark gold in light, bright yellow in dark; the lightest footprint color. The footprint diamonds trade the 6:1 floor for clearer steps in light mode (4:1 minimum). At least 4.5:1 in light, 12.3:1 in dark. */
+  --node-consequence: #893700; /* Diamond markers and the tier label: consequences (tier 7). Orange. Footprint colors run yellow, orange, red and step clearly darker each time (lightness ratio 1.5 or more per step in light mode), so the three diamonds differ in lightness as well as hue. At least 6.9:1 in light, 8.1:1 in dark. */
+  --node-impact: #650805; /* Diamond markers and the tier label: impacts (tier 8). Red; the darkest footprint color in both themes. At least 11.4:1 in light, 6.0:1 in dark. */
+  --node-sustainable: #0e9a00; /* Fill for entries considered sustainable, whatever their shape. An exception to the 6:1 floor: it sits closer to the ground than every tier color (lighter in light mode, darker in dark mode), so it differs in lightness from all of them, also for colorblind readers. A marker fill only, never used for words; contrast is at least 3.2:1 on bg, panel and stage in light and 4.1:1 in dark, above the 3:1 needed for graphics. */
+  --node-country: #535768; /* Country markers in Explore Data. Cool grey. At least 6.2:1 in light, 7.3:1 in dark. */
+  --tier-product-text: var(--node-product); /* Text label for the product tier. An alias of node-product: every node color is readable as text on bg, panel and stage in both themes (6:1 or more, except the light-mode footprint colors at 4.5:1 or more), so labels and markers share one palette. Kept so existing pages keep working. */
+  --tier-ingredient-text: var(--node-ingredient); /* Text label for the ingredient tier. An alias of node-ingredient: every node color is readable as text on bg, panel and stage in both themes (6:1 or more, except the light-mode footprint colors at 4.5:1 or more), so labels and markers share one palette. Kept so existing pages keep working. */
+  --tier-origin-text: var(--node-source); /* Text label for the source and raw material tiers. An alias of node-source: every node color is readable as text on bg, panel and stage in both themes (6:1 or more, except the light-mode footprint colors at 4.5:1 or more), so labels and markers share one palette. Kept so existing pages keep working. */
+  --tier-industry-text: var(--node-industry); /* Text label for the industry tier. An alias of node-industry: every node color is readable as text on bg, panel and stage in both themes (6:1 or more, except the light-mode footprint colors at 4.5:1 or more), so labels and markers share one palette. Kept so existing pages keep working. */
+  --tier-concern-text: var(--node-concern); /* Text label for the concern tier. An alias of node-concern: every node color is readable as text on bg, panel and stage in both themes (6:1 or more, except the light-mode footprint colors at 4.5:1 or more), so labels and markers share one palette. Kept so existing pages keep working. */
+  --tier-consequence-text: var(--node-consequence); /* Text label for the consequence tier. An alias of node-consequence: every node color is readable as text on bg, panel and stage in both themes (6:1 or more, except the light-mode footprint colors at 4.5:1 or more), so labels and markers share one palette. Kept so existing pages keep working. */
+  --tier-impact-text: var(--node-impact); /* Text label for the impact tier. An alias of node-impact: every node color is readable as text on bg, panel and stage in both themes (6:1 or more, except the light-mode footprint colors at 4.5:1 or more), so labels and markers share one palette. Kept so existing pages keep working. */
+  --shadow-float: 0 2px 0 #17171f, 0 28px 60px -28px rgba(0,0,0,0.45); /* Floating panels over the map: a hard 2px ink offset plus a soft drop. The only shadow on the site. */
+  --shadow-menu: 0 10px 28px rgba(0,0,0,0.14); /* Search suggestion list. */
+}
+[data-theme="dark"] {
+  --bg: #101118;
+  --panel: #191b24;
+  --stage: #13141b;
+  --ink: #e3e5ee;
+  --ink-muted: #a0a3b2;
+  --line: #2f3241;
+  --line-strong: #484b5d;
+  --edge: #9da1b3;
+  --brand: #c9e73a;
+  --brand-ink: #101118;
+  --brand-edge: #c9e73a;
+  --accent: #c9e73a;
+  --focus: var(--accent);
+  --inverse-bg: var(--ink);
+  --inverse-ink: var(--bg);
+  --inverse-muted: #4e5162;
+  --inverse-accent: #2c5701;
+  --inverse-edge: #4c4f60;
+  --inverse-line: #c5c7d4;
+  --inverse-brand-edge: #101118;
+  --inverse-brand: #101118;
+  --inverse-brand-ink: #c9e73a;
+  --bubble: #30333f;
+  --node-product: #e3e5ee;
+  --node-ingredient: #49d5ff;
+  --node-source: #3ec4b9;
+  --node-industry: #b784f4;
+  --node-concern: #f6da4d;
+  --node-consequence: #fa9e41;
+  --node-impact: #f27364;
+  --node-sustainable: #508b1c;
+  --node-country: #a5a9b8;
+  --tier-product-text: var(--node-product);
+  --tier-ingredient-text: var(--node-ingredient);
+  --tier-origin-text: var(--node-source);
+  --tier-industry-text: var(--node-industry);
+  --tier-concern-text: var(--node-concern);
+  --tier-consequence-text: var(--node-consequence);
+  --tier-impact-text: var(--node-impact);
+  --shadow-float: 0 2px 0 #e3e5ee, 0 28px 60px -28px rgba(0,0,0,0.45);
+}
+:root {
+  --space-1: 4px; /* Hairline gaps, icon nudges. */
+  --space-2: 8px; /* Chip and tag gaps; icon-to-label gap. */
+  --space-3: 12px; /* Button groups; small stacks. */
+  --space-4: 16px; /* Mobile gutter; mobile card gaps; compact panel padding. */
+  --space-5: 20px; /* Tool bar and CTA bar padding (block). */
+  --space-6: 24px; /* Card grid gaps; panel padding on desktop. */
+  --space-7: 32px; /* Column gaps in three-up rows. */
+  --space-8: 40px; /* Hero headline to the map; large card padding. */
+  --space-9: 56px; /* Footer top padding; mobile gap between linked sections. */
+  --space-10: 72px; /* Section spacing on phones; hero top padding. */
+  --space-11: 96px; /* Footer top margin; support section spacing. */
+  --space-12: 120px; /* Section spacing on desktop. */
+  --radius-sm: 6px; /* Rows inside menus and lists (search suggestions, teaser rows). */
+  --radius-md: 8px; /* Cards, panels, the map frame. */
+  --radius-lg: 10px; /* Floating panels over the map; suggestion list. */
+  --radius-pill: 999px; /* All buttons, chips, tags and the search field: controls are always pills or circles. */
+  --container-max: 1440px; /* Max content width, centred. */
+  --gutter: max(16px, 3vw); /* Page side padding at every width. */
+  --breakpoint-compact: 820px; /* Container width at which the header collapses to a Menu button, cards stack and the map turns vertical. Use a container query on the page root. */
+  --control-sm: 36px; /* Chip height. */
+  --control-md: 44px; /* Minimum touch target: icon buttons, header buttons, footer links on phones. */
+  --control-lg: 52px; /* Search field and main call-to-action buttons. */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --text-display: 400 80px/1.02 var(--font-display); /* Page headline (h1), one per page. Fluid: clamp(42px, 5.6vw, 80px). Balance the wrap. */
+  --text-heading-1: 400 48px/1.08 var(--font-display); /* Section headings (h2). Fluid: clamp(32px, 3.6vw, 48px). */
+  --text-heading-2: 400 32px/1.1 var(--font-display); /* Feature card and panel titles (h3); featured article title at clamp(30px, 3vw, 40px). */
+  --text-heading-3: 400 26px/1.2 var(--font-display); /* Item titles in three-up rows; mobile heading for floating panels (24px). */
+  --text-heading-4: 400 22px/1.2 var(--font-display); /* Compact card titles: article cards, CTA bar title (24px). */
+  --text-lead: 400 19px/1.55 var(--font-sans); /* Hero intro paragraph beside the headline; ink-muted, max 46ch. */
+  --text-body-lg: 400 17px/1.55 var(--font-sans); /* Section intros (18px) and feature card copy. */
+  --text-body: 400 16px/1.55 var(--font-sans); /* Default body text. Max line length about 65ch. */
+  --text-body-sm: 400 15px/1.5 var(--font-sans); /* Lists, nav links, form text, footer intro. */
+  --text-label: 600 14px/1.4 var(--font-sans); /* Buttons, footer column heads, meta lines (weight 400 for meta). */
+  --text-caption: 400 13px/1.4 var(--font-sans); /* Article series, small meta, 'Start with' prompt. */
+  --text-mono-label: 400 13px/1.3 var(--font-mono); /* Chips (starting points). */
+  --text-mono-sm: 400 12px/1.5 var(--font-mono); /* Tags and the map legend. */
+  --text-mono-xs: 500 11px/1.4 var(--font-mono); /* 'beta' badges and '+N more' counts under nodes. */
+}
+.display {
+  font-family: var(--font-display);
+  font-size: 80px;
+  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.heading-1 {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.heading-2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.heading-3 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.heading-4 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lead {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.mono-sm {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.mono-xs {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}

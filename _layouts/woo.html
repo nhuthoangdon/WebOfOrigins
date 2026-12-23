@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include woo/head.html %}
+<body class="woo-root">
+{% include woo/header.html %}
+<main id="main" tabindex="-1">
+{{ content }}
+</main>
+{% include woo/footer.html %}
+<script src="{{ '/src/site.js' | relative_url }}" defer></script>
+{% for s in page.scripts %}<script src="{{ s }}" defer></script>
+{% endfor %}
+</body>
+</html>
