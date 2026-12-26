@@ -72,7 +72,7 @@ Top to bottom: back and forward (named after the entry they lead to, hidden when
 | Case | Shows |
 | --- | --- |
 | Loading | "Loading the network…" in the stage |
-| Data failed | "The data files could not be loaded. Please try again in a moment." |
+| Data failed | "We couldn’t load the entries just now. Please try again in a few minutes." |
 | Search without a match | "Nothing matches yet. Try a shorter word, or browse every entry below the map." |
 | Browse without a match | "Nothing matches in products yet…" |
 | Entry with no links | A dashed note: "Not linked yet." |

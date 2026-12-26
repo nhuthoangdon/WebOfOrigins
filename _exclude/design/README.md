@@ -23,7 +23,7 @@ top of the repo, because Claude loads that one at the start of every session but
 | `CLAUDE.md`, `AGENTS.md` | Instructions for AI agents |
 | `IMPLEMENTATION-PLAN.md` | Build order, target files, checks |
 | `specs/` | Shell and phone rules, homepage, Explore Data, open decisions, design system guidelines |
-| `css/` | Fonts, design tokens (also as JSON), component styles, shared page rules |
+| `css/` | Only `fonts.css`, for `components/gallery.html` and `reference/`. Tokens and component styles live in `assets/css/` in the repo root |
 | `components/` | Notes and plain HTML for each component. Open `gallery.html` in a browser to see them all |
 | `atlas/` | The Atlas split into HTML, CSS and JS for Jekyll, plus the original single file |
 | `assets/` | Logos and self-hosted fonts (open license, included) |

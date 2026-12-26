@@ -2,6 +2,7 @@
 title: "Environmental Impacts of Aquaculture and Risks of Antibiotic Use"
 short_title: "Aquaculture Impacts - Part 1"
 topic: "Aquaculture: Food Security vs Ecological Trade-offs"
+series: "Food security vs. ecological trade-offs"
 description: "Explore the environmental impacts of aquaculture, from habitat destruction and water pollution to antibiotic overuse, antimicrobial resistance, and veterinary drug residues in seafood. Learn how farming practices affect ecosystems and food safety, and how to make more informed seafood choices"
 part: "Part 1"
 date: 2026-10-17

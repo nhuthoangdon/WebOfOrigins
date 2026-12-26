@@ -2,6 +2,7 @@
 title: "Glucosamine Effectiveness: Clinical Evidence and Research. Does Glucosamine Actually Work for Osteoarthritis and Joint Health?"
 short_title: "Effectiveness of Glucosamine Supplements: Does it really work?"
 topic: "Glucosamine: history, benefits, debates, clinical evidence, and effectiveness explained"
+series: "Glucosamine explained"
 description: "Does glucosamine really work for osteoarthritis and joint pain relief? Explore clinical studies, evidence, potential benefits, research bias, and what the science actually shows about glucosamine supplements"
 part: "Part 2"
 date: 2026-08-23

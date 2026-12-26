@@ -56,7 +56,7 @@ Skip link → header → `main` → sections → footer. One `h1` per page and n
 
 ## Header
 
-- Bar 72px tall, hairline below. It scrolls away with the page; drop the old hide-on-scroll script.
+- Bar 64px tall, hairline below. It scrolls away with the page; drop the old hide-on-scroll script.
 - Links: Home `/`, Explore Data `/datavis`, Insights `/insights`, About `/about`; then Ask AI (beta) `/wooai`, Support the project `/sponsor`, theme button.
 - Current page: `aria-current="page"`, bold, 3px underline. Insights stays current on articles.
 - Theme button: fixed name "Dark mode" with `aria-pressed`. In the phone menu: `role="switch"` with `aria-checked`.
@@ -66,29 +66,23 @@ Skip link → header → `main` → sections → footer. One `h1` per page and n
 - Explore: Explore Data, Insights, Ask AI (beta) `/wooai`, Glossary `/glossary`. Project: About, Support the project `/sponsor`, Contact `mailto:weboforigins@gmail.com`.
 - Follow: X, Facebook, LinkedIn. Bottom bar: License `/licensing`, Disclaimer `/disclaimer`, Privacy `/privacy`.
 
-## States for every control
+## Control states
 
-| Control | Hover | Focus | Pressed or current |
-| --- | --- | --- | --- |
-| Primary button | Underlined label, same fill | 2px `--focus` ring, 3px offset | – |
-| Secondary button | `--panel` fill (inside an inverse panel: underline) | Same ring | – |
-| Tertiary button, links | Underline | Same ring | – |
-| Chip | `--panel` fill | Same ring | `--ink` fill, `--bg` text, `aria-pressed="true"` |
-| Icon button | Outline in the text color, `--bg` fill | Same ring | `--ink` fill when it is a toggle |
+Hover, pressed, focus, selected, busy and disabled are defined once, in `specs/design-system.md` ("Button states", and "Accessibility rules" for nav and menu items), and built in `assets/css/components.css`. Don't repeat them here or restyle them on a page.
 
 Motion is minimal: 150ms on the menu switch, 120ms on the expand arrow, 600ms ease-in-out when the network moves to a selection. Turn CSS transitions off under `prefers-reduced-motion`.
 
 ## Phone rules for every page
 
-The layout changes once, at 820px (`--breakpoint-compact`).
+The layout changes once, at 820px (`--breakpoint-compact`). The header is the exception: it switches to the Menu button at 1068px, before its items wrap.
 
-- **Header:** 64px bar with the logo and a Menu button. The menu opens in place and pushes the page down: Home, Explore Data, Insights, About, Ask AI (beta), Dark mode switch, then a full-width Support the project button. Rows are 48px. Below 360px the logo shrinks to 28px tall.
+- **Header:** 60px bar with the logo and a Menu button. The menu opens in place and pushes the page down: Home, Explore Data, Insights, About, Ask AI (beta), Dark mode switch, then a full-width Support the project button. Rows are 48px. Below 360px the logo shrinks to 28px tall.
 - **Side padding:** 16px (`--gutter` does this).
 - **Buttons:** one primary or secondary button is full width. Two stack, each full width. A tertiary button sits at the right.
 - **Panels:** the Ask AI example card goes under its text.
 - **Article cards:** image on top, one tag plus "+N more", then a full-width "Read the article" row in place of the round arrow. "All insights" becomes a full-width button after the cards.
 - **Footer:** brand block, divider, two equal link columns with 44px rows, divider, "Follow" on one row with its three buttons, then a centered bottom bar with room for the home indicator.
-- **Touch targets:** 44px or more. Chips may be 36px tall if they sit 8px apart.
+- **Touch targets:** 44px or more. Chips may be 34px tall if they sit 8px apart.
 - **No sideways scroll at 390px**, and nothing wider than its container.
 
 ## Insights section (same on every page)

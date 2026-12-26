@@ -1,6 +1,6 @@
 # Web of Origins redesign: instructions for AI agents
 
-This folder is the approved design for weboforigins.com, ready to be built into the Jekyll site one level up.
+This folder is the approved design for weboforigins.com (design decisions may change during development, in such case, update any relevant documents with the new design), ready to be built into the Jekyll site one level up.
 It is input for the build, not part of the site. Read this file first, then follow `IMPLEMENTATION-PLAN.md`.
 
 ## Read in this order
@@ -12,7 +12,7 @@ It is input for the build, not part of the site. Read this file first, then foll
 5. `specs/04-open-decisions.md`: things the owner must decide. Ask; do not pick silently.
 
 Look up when needed: `specs/design-system.md` (guidelines), `components/<Name>/README.md` (when to use it),
-`components/<Name>/example.html` (markup), `css/tokens.css` (values, with contrast notes).
+`components/<Name>/example.html` (markup), `assets/css/tokens.css` in the repo root (values, with contrast notes).
 
 Look at the matching picture in `mockups/` before you build a section and again when you compare. Use the files in the
 `sections-*` folders: the full-page images are too tall to read in detail.
@@ -21,8 +21,10 @@ Look at the matching picture in `mockups/` before you build a section and again 
 
 | Question | Source |
 | --- | --- |
-| Color, type, spacing, radius | `css/tokens.css` |
-| Look of a button, chip, card, header, footer | `css/components.css` |
+| Color, type, spacing, radius | `assets/css/tokens.css` |
+| Look and states of a button, chip, card, header, footer | `assets/css/components.css` |
+| Rules: when to use what, button states, accessibility | `specs/design-system.md` |
+| Markup of the header, footer and shared sections | `_includes/woo/`, once built. `components/*/example.html` is the starting point |
 | Copy, section order, layout, SVG drawings | `reference/*.html` and `mockups/` |
 | Behavior of the network, details panel and Browse | `atlas/atlas.js` |
 | Counts, articles, entry names | Live data, never the mockup |
@@ -31,6 +33,16 @@ If a mockup and `components.css` differ by a few pixels, use `components.css`. I
 
 `reference/*.html` are static snapshots of the mockups with inline styles from the design tool. Take the copy, structure and SVG paths
 from them; do not paste the inline styles into the site. They are large, so search them instead of reading them whole.
+
+## One source of truth
+
+The design system lives in this repo, in the files named in the table above. Each fact is written in one of them only.
+
+- **To change a value, style or rule:** edit that one file. If the look of a control changes, update `specs/design-system.md` in the same change.
+- **Don't copy** values, state tables or CSS into another spec, README or page stylesheet. Link to the source instead.
+- **`css/` in this folder holds only `fonts.css`**, kept so `gallery.html` and `reference/*.html` can show the fonts. Never copy from it into `assets/css/`.
+- **The WOO Design System artifact on claude.ai is a read-only mirror.** Never take a value from it that differs from the repo. After changing the design system, tell the owner that the mirror needs a refresh.
+- `reference/`, `mockups/` and `atlas/original/` are snapshots from December 2026. They show copy and layout, and can lag behind on states, colors and sizes: type, spacing and controls were made smaller on December 25, 2026.
 
 ## Rules from the owner
 

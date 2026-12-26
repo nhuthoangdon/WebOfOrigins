@@ -15,7 +15,7 @@ It doesn't need Papa Parse, jQuery or the vis-network stylesheet.
 
 The split version was compared with the original in a browser, screenshot by screenshot: 1440, 760 and 390px, light and dark, nothing selected and Corn selected. They match, apart from the two additions (9 and 10). The changes:
 
-1. Tokens and shared components come from `css/`; the Ask AI band is a shared include.
+1. Tokens and shared components, button states included, come from `assets/css/`; the Ask AI band is a shared include.
 2. The CSS is scoped with `:where(.woo-atlas)`, so it can't affect the rest of the site.
 3. Data addresses are in `data-nodes` and `data-edges` on `#atlas`.
 4. `#node=<id>` opens an entry, as on the old page. Old country ids work too.

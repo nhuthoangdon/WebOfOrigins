@@ -1,6 +1,6 @@
 # Web of Origins design system: guidelines
 
-> Copied from the WOO Design System on December 23, 2026. Component notes are in `_exclude/design/components/<Name>/README.md`, token values and contrast notes in `_exclude/design/css/tokens.css`. "Props" in those notes map to the CSS classes shown in each component's `example.html`.
+> **Source of truth.** These guidelines live in `_exclude/design/specs/design-system.md` in the WebOfOrigins repo. Token values and contrast notes are in `assets/css/tokens.css`, component styles in `assets/css/components.css`, component notes in `_exclude/design/components/<Name>/README.md`. The WOO Design System artifact on claude.ai is a read-only mirror: change the repo first, then refresh the mirror. "Props" in the component notes map to the CSS classes shown in each component's `example.html`.
 
 Web of Origins (weboforigins.com) is an open, educational map of how products, ingredients, raw materials and industries connect, and of the environmental impacts associated with making them. This system is taken from the finalized round 5 homepage (light, dark and phone) and is the reference for redesigning the rest of the site: About, Explore Data, Insights, Ask AI, Support, and every page to come.
 
@@ -62,18 +62,20 @@ Three Google families, no others:
 - **IBM Plex Sans** (`--font-sans`, 400/500/600): everything people read or press.
 - **IBM Plex Mono** (`--font-mono`, 400/500): data values only: chips, tags, legends, counts, "beta". "beta" is always a small pill (1px `edge` outline, `radius-pill`), in the header, the menu and the Ask AI panel.
 
+**Section titles**: the `h2` of every page section uses the `woo-section-title` class (`heading-1`, at most 24ch, balanced wrap), so they all match. Don't restyle it on a page or in a component; a section sets only the space below it. Two kinds of `h2` differ on purpose: a title inside a panel or card (Ask AI, the map's floating card) is smaller, and the footer's column heads are labels.
+
 **Lead-ins** (the short line above a section or panel heading, such as "Explore Data", "Browse", "Interactive map", "Ask AI"): IBM Plex Sans 600, 15px, in the text color (`ink`, or the inverse text on inverse panels), sentence case, 10–12px above the heading. Use one only where it names the page or section; don't add one above every heading.
 
-The scale is in the Typography section. Large sizes are fluid: `display` is `clamp(42px, 5.6vw, 80px)`, `heading-1` is `clamp(32px, 3.6vw, 48px)`. Keep body copy at 16px or above with lines under about 65 characters; the hero lead runs to 46ch.
+The scale is in the Typography section. Large sizes are fluid: `display` is `clamp(36px, 4.2vw, 60px)`, `heading-1` is `clamp(30px, 3.2vw, 46px)`. Keep body copy at 16px or above with lines under about 65 characters; the hero lead runs to 46ch.
 
-On the homepage, a few titles sit between steps (teaser 30px, CTA bar 24px, featured article 40px). On new pages use the nearest scale step.
+On the homepage, a few titles sit between steps (teaser 26px, CTA bar 22px, featured article 36px). On new pages use the nearest scale step.
 
 ## Layout
 
 - Content is centred, max `container-max` (1440px), with `gutter` side padding (`max(16px, 3vw)`).
-- Section rhythm: `space-12` (120px) between sections on desktop and `space-10` (72px) on phones; `space-9` (56px) when a section continues the one before it. Footer: `space-11` (96px) above it on desktop, 72px on phones.
+- Section rhythm: `space-12` (104px) between sections on desktop and `space-10` (64px) on phones; `space-9` (48px) when a section continues the one before it. Footer: `space-11` (88px) above it on desktop, 64px on phones.
 - Grids use `repeat(auto-fit, minmax(min(<n>px, 100%), 1fr))` so cards wrap without breakpoints: 280px for three-up rows, 340px for two-up cards.
-- One breakpoint, `breakpoint-compact` (820px), applied as a **container query** on the page root: the header collapses to Menu, cards stack, the map turns vertical, paddings tighten to 16px.
+- One breakpoint, `breakpoint-compact` (820px), applied as a **container query** on the page root: cards stack, the map turns vertical, paddings tighten to 16px. The header collapses to Menu earlier, at a 1068px container width, because its two-word nav items and buttons wrap below that.
 - Nothing may set a fixed width wider than its container. Check every page at 390px for horizontal scroll.
 - If a stylesheet rule must override an inline style (for example to hide something on phones), it needs `!important`. On the homepage, header items stayed visible on phones because the rule hiding them lost to their inline style.
 
@@ -98,12 +100,43 @@ On the homepage, a few titles sit between steps (teaser 30px, CTA bar 24px, feat
 Target WCAG 2.1 AA on every page, in both themes and at 390px:
 
 - **6:1 minimum**, above WCAG AA, for text at any size, icons, control outlines, focus rings and entry colors, in both themes and on `bg`, `panel` and `stage`. The footprint diamonds in light mode go down to 4:1 so their yellow, orange, red steps stay clearly apart. The only other exceptions are decorative or tinted: `line`, `line-strong`, `inverse-line` and `bubble` (text on it still passes), and the `node-sustainable` fill, which must differ in lightness from every tier color (3:1 graphic, never text). The tokens above pass when used as their notes say. When writing a usage note, write "on" before a token name only when that token really is the background: the Colors table's contrast check reads "on `token`" as the ground to test against.
-- Touch targets at least 44px (`control-md`); chips may be 36px but sit 8px apart.
+- Touch targets at least 44px (`control-md`); chips may be 34px but sit 8px apart. Tags are 24px with a 32px press area, also 8px apart; the article's own link is the main target.
 - A "Skip to main content" link first, landmarks (`header`, `nav` with labels, `main`, `footer`), one `h1` per page, no skipped heading levels.
 - Interactive nodes in an SVG go inside `role="group"`, never `role="img"` (that hides them from screen readers).
 - Search: visible-on-focus label or a visually hidden `<label>`, a results list that exists before it fills, and a polite live region announcing the count.
 - Toggles keep a fixed name and report state with `aria-pressed`.
+- Every control shows its state: see "Button states" below. Header nav items: `line-strong` bottom bar on hover, `ink-muted` while pressed. Phone menu rows: `line-strong` underline on hover, `line` fill while pressed. The current page is weight 600 with an `ink` bar (bottom on desktop, left on phones).
 - External links say where they go ("Ask a question (opens the Ask AI app)").
+
+## Button states
+
+Built in `assets/css/components.css` for `woo-btn`, `woo-icb`, `woo-chip` and the submit button in `woo-search`. This is the only place these states are written down; other files link here.
+
+Two ideas cover every control:
+
+- **Wash**: a tint of `edge` over whatever is behind the button, 18% on hover and 34% while pressed. It is a tint, not a fixed fill, so it shows on `bg`, `panel`, `stage` and inverse panels alike.
+- **Swap**: the primary button and Trace it trade fill and label. Lime with ink becomes ink with lime, using `brand` and `brand-ink`, and inside a dark-mode inverse panel it runs the other way. Nothing else swaps, so lime stays the loudest action on the page.
+
+| State | Primary, Trace it | Secondary, ghost | Tertiary | Icon button, chip |
+| --- | --- | --- | --- | --- |
+| Hover | Swap, with a 2px `brand-edge` outline | 18% wash | Underline | 18% wash, outline in the text color |
+| Pressed | Swap, with 20% `brand` mixed into the fill | 34% wash | 2px underline | 34% wash |
+| Keyboard focus | 2px `focus` ring, 3px offset. The fill does not change | Same ring | Same ring | Same ring |
+| Selected (`aria-pressed="true"`) | – | – | – | `ink` fill, `bg` icon or label. Hover mixes in 10% `bg`, pressed 20% |
+| Open (`aria-expanded="true"`) | – | 18% wash, such as the header Menu button | – | – |
+| Busy (`aria-busy="true"`) | A band of the label color at 20% travels left to right | Same band | Same band | Not used |
+| Disabled | Lime goes away: no fill, `ink-muted` label, outline at 40% of the label color | Same; ghost has no outline | `ink-muted` label | Same as primary |
+
+Rules:
+
+- **Underlines belong to text links and tertiary buttons only.** A button with a fill or an outline never underlines its label.
+- **An arrow or external icon after the label moves 3px right on hover.** An icon before the label (heart, menu) stays still. The label goes in a `<span>` with the icon right after it, as in the Button examples, or the movement does not apply.
+- **Never use a dashed outline for disabled.** Dashed already means "+N more" on tags.
+- **Hover styles sit inside `@media (hover: hover)`**, so they don't stick after a tap. On touch screens the pressed state is the feedback.
+- **Color changes fade over 140ms; pressing is instant.** Under `prefers-reduced-motion` the fades, the arrow movement and the busy band stop, and busy shows as a still band.
+- **Busy keeps its label and width.** Set `aria-busy="true"`, ignore further presses in the script, and announce the result in the page's live region. Use it only when the wait is likely to pass half a second.
+- **Prefer hiding or explaining over disabling.** If a button must be off, use `disabled` on `<button>` and `aria-disabled="true"` on `<a>`, and stop the action in script for the link.
+- **Contrast**: labels stay at 6:1 or more in every state, on every ground in both themes. The one exception is a busy tertiary button, 5:1 at its lowest.
 
 ## Homepage token map
 

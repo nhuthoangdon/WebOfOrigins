@@ -2,6 +2,7 @@
 title: "Where Does Glucosamine Come From? Commercial Glucosamine Supplement Sources and Their Impacts"
 short_title: "Glucosamine Sources and Impacts"
 topic: "Glucosamine: commercial sources, production methods, environmental impacts, and sustainability"
+series: "Sources and sustainability"
 description: "Where does glucosamine come from? Explore the crustacean, fungal, plant-based, microbial, and alternative sources used to produce glucosamine supplements, their production methods, environmental impacts, and the challenges of seafood waste and chitin supply"
 # part: "Part 1"
 date: 2026-09-04

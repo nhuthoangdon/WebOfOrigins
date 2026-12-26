@@ -8,16 +8,11 @@ Agents: ask about these when you reach them. Don't choose silently.
 2. **Turnstile:** remove it. The site has no form or protected action for it to guard. See Phase 2 and Phase 5 in the plan.
 3. **References and "Last updated":** keep both, in a small line under the legend. Built in `atlas/`.
 
-## Needed during the build
-
-4. **First visit theme.** The old site starts dark. The new one follows the visitor's system setting. Keep that?
-5. **Ask AI in the header.** It links to the existing `/wooai` page. The "Ask a question" buttons open the app directly in a new tab. Keep both?
-6. **Series line on article cards.** It uses the post's `topic`, and some are long ("Glucosamine: commercial sources, production methods, environmental impacts, and sustainability"). Add a short `series` field to the posts?
-
-## Copy to confirm
-
-7. **"Entry" and "entries".** The guideline is to avoid these words in visible copy, but the approved mockups use them: "maps 194 entries so far", "Browse all entries", "Find an entry by type", "click any entry on the map". Built as approved unless you want new wording.
-8. **"Trace it" on phones.** The homepage shows a search icon; Explore Data keeps the text. Make them the same?
+4. **First visit theme:** follow the visitor's system setting (built in Phase 1).
+5. **Ask AI:** keep both. The header links to the `/wooai` page; the "Ask a question" buttons open the app in a new tab.
+6. **Series line on article cards:** posts have a short `series` field; the cards show it and fall back to `topic` when it is missing. Add `series` to new posts.
+7. **"Entry" and "entries":** use "substances" in important copy (headings, buttons, calls to action). Keep the approved wording in normal or small text, and where it literally means data entries. On the homepage only the button changed: "Browse all substances". Apply the same rule in Explore Data ("Find an entry by type" is a heading, so ask if unsure).
+8. **"Trace it" on phones:** a search icon on both the homepage and Explore Data, still named "Trace it" for screen readers.
 
 ## Can wait
 

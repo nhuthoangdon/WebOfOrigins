@@ -37,8 +37,7 @@ Paths starting with `_exclude/design/` are in this folder; the others are in the
 | --- | --- |
 | `_exclude/design/assets/fonts/*` | `assets/fonts/` |
 | `_exclude/design/assets/brand/*` | `assets/brand/` |
-| `_exclude/design/css/fonts.css` | `assets/css/fonts.css` (change `../assets/fonts/` to `/assets/fonts/`) |
-| `_exclude/design/css/tokens.css`, `components.css`, `site.css` | `assets/css/` |
+| Nothing: `fonts.css`, `tokens.css`, `components.css` and `site.css` are already in `assets/css/`, the only copy | – |
 | `_exclude/design/components/theme-boot.html` | `_includes/woo/theme-boot.html` |
 | `_exclude/design/components/SiteHeader/jekyll-include.html` | `_includes/woo/header.html` |
 | `_exclude/design/components/SiteFooter/example.html` | `_includes/woo/footer.html` (year: `{{ 'now' | date: '%Y' }}`) |

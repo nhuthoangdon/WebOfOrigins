@@ -2,6 +2,7 @@
 title: "Aquaculture and Wild-Caught Fish: Feed Sources, Environmental Impacts and Sustainability"
 short_title: "Aquaculture Impacts - Part 2"
 topic: "Aquaculture: Food Security vs Ecological Trade-offs"
+series: "Food security vs. ecological trade-offs"
 description: "Explore how aquaculture still depends on wild-caught forage fish for fishmeal and fish oil, what reduction fisheries mean for marine ecosystems, how climate shocks like El Niño disrupt feed supply, and how to weigh farmed versus wild seafood when making more informed choices"
 part: "Part 2"
 date: 2026-11-28

@@ -21,14 +21,14 @@ Take the copy word for word from the reference file, curly quotes included.
 
 | Part | Desktop | Phone (820px and below) |
 | --- | --- | --- |
-| Hero | Top padding 72px. `h1` left, max 20ch, `clamp(42px, 5.6vw, 80px)`; lead right, 19px, max 46ch, aligned to the bottom; 40px above the map | Top padding 40px; lead under the headline; 28px above the map |
+| Hero | Top padding 64px. `h1` left, max 20ch, `clamp(36px, 4.2vw, 60px)`; lead right, 18px, max 46ch, aligned to the bottom; 40px above the map | Top padding 40px; lead under the headline; 24px above the map |
 | Map block | 1px `--ink` outline, `--radius-md`, `--stage` ground | Same |
-| Search bar | `--panel`, padding 20/24px; field max 560px, "Start with" and chips beside it | Padding 16px; chips wrap below; the button shows a search icon, still named "Trace it" |
+| Search bar | `--panel`, padding 16/20px; field max 560px, "Start with" and chips beside it | Padding 16px; chips wrap below; the button shows a search icon, still named "Trace it" |
 | Call-to-action bar | `--panel`, text left, two buttons right, legend below a hairline | Stacked, both buttons full width |
-| Section 3 | 120px above. Intro max 62ch. Three columns (min 280px), `--line-strong` rule on top, 96×76 drawing, 26px title | 72px above, one column |
-| Section 4 | 80px above. Two panels (min 340px, 24px gap); principles 24px below (min 260px) | 56px above, panels stack 16px apart |
-| Sections 5 and 6 | 120px above | 72px above |
-| Section 7 | 96px above, centered, max 640px, drawing max 560px | 72px above, Donate full width |
+| Section 3 | 104px above. Intro max 62ch. Three columns (min 280px), `--line-strong` rule on top, 96×76 drawing, 24px title | 64px above, one column |
+| Section 4 | 72px above. Two panels (min 340px, 24px gap); principles 24px below (min 260px) | 48px above, panels stack 16px apart |
+| Sections 5 and 6 | 104px above | 64px above |
+| Section 7 | 88px above, centered, max 640px, drawing max 500px | 64px above, Donate full width |
 
 The call-to-action bar never changes, also after a search. The owner decided this twice.
 
@@ -70,7 +70,7 @@ The entry count in "Web of Origins maps N entries so far…" comes from the data
 
 ### Phone version
 
-- Landing: no web and no column heads. The panel sits in the flow, 16px from the edges; the shape chain is hidden and "Trace it" moves under each question at the right.
+- Landing: no web and no column heads. The panel sits in the flow, 16px from the edges; the shape chain is hidden and the arrow moves under each question at the right.
 - Selected: the web turns vertical, products at the top. Grid 360 wide, 124px per level, only levels that have entries, level name at the left of each row, entries spread evenly.
 - The "This is only a preview" bar sits under the web in the flow, its button at the right.
 

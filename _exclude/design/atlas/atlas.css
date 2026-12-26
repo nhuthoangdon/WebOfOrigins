@@ -13,14 +13,13 @@
 
 /* small differences from components.css that the Atlas relies on */
 :where(.woo-atlas) .woo-icb{flex:none}
-:where(.woo-atlas) .woo-icb:disabled{opacity:.4;cursor:default}
-:where(.woo-atlas) .woo-search button:hover{text-decoration:underline}
 /* the artifact viewer supplied this rule; without it the loading text, hint and result list never hide */
 :where(.woo-atlas) [hidden]{display:none!important}
 
 /* ---- intro ---- */
 :where(.woo-atlas) .intro{padding-block:var(--space-9) 28px}
-:where(.woo-atlas) .intro h1{margin:10px 0 0;font:400 clamp(34px,3.4vw,48px)/1.08 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+/* size and font come from .woo-section-title in components.css; only the 24ch limit is lifted, so the title stays on one line */
+:where(.woo-atlas) .intro h1{margin:10px 0 0;max-width:none}
 :where(.woo-atlas) .intro p.lead{margin:12px 0 0;max-width:72ch;font:400 17px/1.55 var(--font-sans);color:var(--ink-muted)}
 
 /* ---- explorer frame: stage ground, ink outline, radius-md ---- */
@@ -33,7 +32,7 @@
 :where(.woo-atlas) .qw{position:relative;flex:1;min-width:0;display:flex}
 :where(.woo-atlas) .woo-search .qw input{padding-right:52px}
 :where(.woo-atlas) .woo-search input::-webkit-search-cancel-button{display:none}
-:where(.woo-atlas) .woo-search .qx{position:absolute;right:4px;top:4px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink-muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+:where(.woo-atlas) .woo-search .qx{position:absolute;right:4px;top:calc((var(--control-lg) - 44px)/2);width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink-muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 :where(.woo-atlas) .woo-search .qx:hover{color:var(--ink);background:var(--panel);text-decoration:none}:where(.woo-atlas) .woo-search .qx[hidden]{display:none}
 :where(.woo-atlas) .mapctl{position:absolute;top:16px;right:16px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:var(--space-2)}
 :where(.woo-atlas) .zgrp{display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:22px;background:var(--panel);overflow:hidden}
@@ -41,7 +40,7 @@
 :where(.woo-atlas) .zgrp button:hover{background:var(--bg)}:where(.woo-atlas) .zgrp button:focus-visible{outline-offset:-3px}
 :where(.woo-atlas) .zgrp span{height:1px;margin:0 10px;background:var(--line)}
 :where(.woo-atlas) .mapctl .woo-icb{background:var(--panel)}
-:where(.woo-atlas) #results{position:absolute;z-index:20;left:0;right:0;top:58px;max-width:560px;margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--ink);border-radius:var(--radius-lg);max-height:340px;overflow:auto;box-shadow:var(--shadow-menu)}
+:where(.woo-atlas) #results{position:absolute;z-index:20;left:0;right:0;top:calc(var(--control-lg) + 6px);max-width:560px;margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--ink);border-radius:var(--radius-lg);max-height:340px;overflow:auto;box-shadow:var(--shadow-menu)}
 :where(.woo-atlas) #results button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:44px;text-align:left;background:none;border:0;border-radius:var(--radius-sm);padding:8px 12px;font-size:15px}
 :where(.woo-atlas) #results button:hover,:where(.woo-atlas) #results button:focus-visible{background:var(--bg)}
 :where(.woo-atlas) #results .nm{display:flex;align-items:center;gap:10px;min-width:0}
@@ -77,12 +76,10 @@
 :where(.woo-atlas) .explorer.sel .dossier{display:block}
 :where(.woo-atlas) .dossier .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 :where(.woo-atlas) .dossier .top>span{min-width:0}
-:where(.woo-atlas) .dossier .hn{display:inline-flex;flex-wrap:wrap;gap:0 4px;margin-left:-14px;min-width:0}
-:where(.woo-atlas) .woo-btn-tertiary{border-color:transparent;color:var(--accent);padding:0 14px;gap:6px}
-:where(.woo-atlas) .woo-btn-tertiary:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}
+:where(.woo-atlas) .dossier .hn{display:inline-flex;flex-wrap:wrap;gap:0 4px;margin-left:-12px;min-width:0}
 :where(.woo-atlas) .hb .hl{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 :where(.woo-atlas) .dossier .tier{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:600 14px/1.4 var(--font-sans)}
-:where(.woo-atlas) .dossier h2{margin:4px 0 0;font:400 clamp(30px,3vw,40px)/1.1 var(--font-display);overflow-wrap:anywhere}
+:where(.woo-atlas) .dossier h2{margin:4px 0 0;font:400 clamp(28px,2.6vw,36px)/1.12 var(--font-display);letter-spacing:-.01em;overflow-wrap:anywhere}
 :where(.woo-atlas) .dossier p{margin:0 0 10px;font-size:15px;line-height:1.55}
 :where(.woo-atlas) .dossier .lead{font-size:17px;line-height:1.55;margin:12px 0 0;max-width:65ch}
 :where(.woo-atlas) .sus{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:var(--radius-pill);font:400 12px/1.2 var(--font-mono)}
@@ -119,7 +116,7 @@
 :where(.woo-atlas) .flag.em{width:auto;height:auto;box-shadow:none;font-size:15px;line-height:1;vertical-align:-1px}
 :where(.woo-atlas) .dossier h2 .flag{width:34px;height:25px;vertical-align:-1px;margin-right:12px}:where(.woo-atlas) .dossier h2 .flag.em{width:auto;height:auto;font-size:28px;vertical-align:0}
 :where(.woo-atlas) .also{margin-top:24px;padding:20px 20px 22px;border-radius:var(--radius-md);background:var(--bg)}
-:where(.woo-atlas) .also h3{margin:0;font:400 22px/1.2 var(--font-display)}
+:where(.woo-atlas) .also h3{margin:0;font:var(--text-heading-4)}
 :where(.woo-atlas) .also p{margin:6px 0 0!important;font-size:14px;color:var(--ink-muted)}
 :where(.woo-atlas) .also .chips{margin-top:12px}
 :where(.woo-atlas) .also .woo-chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:14px}
@@ -133,7 +130,7 @@
 
 /* ---- sections below the map ---- */
 :where(.woo-atlas) .sec{padding-top:var(--space-12)}
-:where(.woo-atlas) .sec h2{margin:8px 0 var(--space-6);font:400 clamp(32px,3.6vw,48px)/1.08 var(--font-display);letter-spacing:-.015em}
+:where(.woo-atlas) .sec h2{margin:8px 0 var(--space-6)}
 :where(.woo-atlas) .btabs{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-5)}
 :where(.woo-atlas) .btabs .woo-chip .mono{opacity:.75;margin-left:4px}
 :where(.woo-atlas) .btools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-5);margin-bottom:var(--space-4)}
@@ -184,7 +181,7 @@
 :where(.woo-atlas) .vb small{font:400 12px/1.2 var(--font-mono);color:var(--ink-muted);padding:0 3px;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--stage) 88%,transparent)}
 :where(.woo-atlas) .vnote{margin:0;padding:var(--space-3) var(--space-4) var(--space-4);font:400 14px/1.45 var(--font-sans);color:var(--ink-muted)}
 :where(.woo-atlas) .vq{margin:var(--space-4);padding:20px 16px 8px;border:1px solid var(--ink);border-radius:var(--radius-md);background:var(--panel);box-shadow:0 2px 0 var(--ink)}
-:where(.woo-atlas) .vq h2{margin:0 0 6px;padding:0 8px;font:400 26px/1.12 var(--font-display);letter-spacing:-.01em}
+:where(.woo-atlas) .vq h2{margin:0 0 6px;padding:0 8px;font:400 22px/1.15 var(--font-display);letter-spacing:-.01em}
 :where(.woo-atlas) .vq p{margin:0 0 14px;padding:0 8px;font-size:15px;color:var(--ink-muted)}
 :where(.woo-atlas) .vq ul{margin:0;padding:0;list-style:none}
 :where(.woo-atlas) .vq li{border-top:1px solid var(--line)}

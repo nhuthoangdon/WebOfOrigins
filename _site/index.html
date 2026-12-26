@@ -1,11 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Put this first in <head>, before any stylesheet, so the page never flashes the wrong theme.
+     Uses the existing localStorage key "theme"; a first visit follows the system setting. -->
+<script>
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+var r=document.documentElement;r.setAttribute('data-theme',t);r.classList.toggle('light-mode',t==='light')})();
+</script>
 
-    <!-- Begin Jekyll SEO tag v2.8.0 -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
 <title>Web Of Origins - Trace the origins and impacts of products, materials, and ingredients | Web of Origins</title>
 <meta name="generator" content="Jekyll v3.10.0" />
 <meta property="og:title" content="Web Of Origins - Trace the origins and impacts of products, materials, and ingredients" />
@@ -23,276 +29,472 @@
 {"@context":"https://schema.org","@type":"WebSite","author":{"@type":"Person","name":"Nhut Hoang-Don"},"description":"Trace the origins of products and ingredients like glucosamine, collagen, gummies, eggshell, corn, soy, and more. Interactive visualization of supply chains, materials, countries, and environmental impacts","headline":"Web Of Origins - Trace the origins and impacts of products, materials, and ingredients","name":"Web of Origins","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/src/Assets/logo.svg"},"name":"Nhut Hoang-Don"},"url":"http://localhost:4000/"}</script>
 <!-- End Jekyll SEO tag -->
 
-
-    <link rel="preload" href="/assets/fonts/source-sans-3-v19-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/source-sans-3-v19-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/martian-mono-v6-latin-600.woff2" as="font" type="font/woff2" crossorigin>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.9/dist/dist/vis-network.min.css"
-        type="text/css" />
-    <link rel="stylesheet" href="/assets/main.css?v1.5.8" type="text/css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    
-    <title>Web Of Origins - Trace the origins and impacts of products, materials, and ingredients</title>
-    
-    <link rel="icon" type="image/x-icon" href="/src/Assets/favicon.ico">
-    <link rel="icon" type="image/svg+xml" href="/src/Assets/favicon_light.svg" media="(prefers-color-scheme: light)">
-    <link rel="icon" type="image/svg+xml" href="/src/Assets/favicon_dark.svg" media="(prefers-color-scheme: dark)">
-    <link rel="icon" type="image/png" href="/src/Assets/favicon_default.png">
-
-    <link rel="canonical" href="https://weboforigins.com/">
-
-    <link rel="preconnect" href="https://challenges.cloudflare.com">
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-
+  <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/home.css">
+  <link rel="icon" type="image/x-icon" href="/src/Assets/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/src/Assets/favicon_light.svg" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/svg+xml" href="/src/Assets/favicon_dark.svg" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="/src/Assets/favicon_default.png">
 </head>
 
-
-<body>
-
-  <header>
-  <nav id="menu" class="menu">
-    <div class="menu-content">
-      <a id="home-logo" class="nav-logo" href="/" title="Web of Origins Homepage" aria-label="Go to the Web of Origins home page"></a>
-      <ul class="menu-items">
-        <!-- <li><a href="/" class="current" >Home</a></li> -->
-        <li><a href="/about"  title="About the Project" aria-label="Learn more about the Web of Origins project">About</a></li>
-        <li><a href="/insights"  title="Learn more about Environmental and Ethical Issues" aria-label="Read Web of Origins insights">Insights</a>
-        </li>
-        <li id="sponsor-link-mobile"><a href="/sponsor" 
-            title="Support the development of this project" aria-label="Support the Web of Origins project">Support this Project</a>
-        </li>
-        <!-- <li><a href="/glossary/" >Glossary</a>
-        </li> -->
-        <li><a href="/wooai"  title="Ask AI about origins and manufacturing processes" aria-label="Open the AI knowledge base">AI Knowledge</a></li>
-        <li class="top-of-list"><button class="primary-button go-to-data-button" id="cta-btn-data" title="View Materials-Industries-Impacts Network"><span class="btn-label">Explore Data</span><span class="btn-icon"><i class="fa-solid fa-hexagon-nodes fa-spin-pulse"></i></span></button></li>
-        <button id="theme-toggle-mb" class="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark mode">
-          <i id="theme-icon" class="fa-solid fa-sun"></i>
-          </button>
-      </ul>
-      <button id="header-sponsor-cta" class="secondary-button donate-button header-sponsor-cta" title="Buy me a Coffee" aria-label="Support the Web of Origins project"><i class="fa-solid fa-heart fa-beat" style="color: firebrick;"></i> Support This Project</button>
-      <!-- Theme Toggle -->
-      <button id="theme-toggle-dk" class="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark mode">
-        <i id="theme-icon" class="fa-solid fa-sun"></i>
-      </button>
-      <div class="hamburger-menu">
-        <a aria-label="Open navigation menu" title="Open navigation menu"><i class="fa-solid fa-bars fa-xl"></i></a>
-      </div>
+<body class="woo-root">
+<a class="woo-skip" href="#main">Skip to main content</a>
+<header class="woo-header">
+  <div class="woo-header-bar">
+    <a class="woo-header-logo" href="/"
+      ><img class="woo-only-light" src="/assets/brand/wordmark-light.svg" alt="Web of Origins home" width="179" height="32" /><img
+        class="woo-only-dark"
+        src="/assets/brand/wordmark-dark.svg"
+        alt="Web of Origins home"
+        width="179"
+        height="32"
+    /></a>
+    <nav class="woo-nav woo-desk" aria-label="Main">
+      <a href="/" aria-current="page">Home</a><a href="/datavis">Explore Data</a><a href="/insights">Insights</a><a href="/about">About</a>
+    </nav>
+    <div class="woo-header-fill"></div>
+    <a href="/wooai" class="woo-btn woo-btn-ghost woo-btn-sm woo-desk"
+      ><span>Ask AI <span class="woo-header-beta">beta</span></span></a
+    ><a href="/sponsor" class="woo-btn woo-btn-primary woo-btn-sm woo-desk"
+      ><svg
+        width="16"
+        height="16"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M10 16.5S3.5 12.6 3.5 7.9A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.5 1.6c0 4.7-6.5 8.6-6.5 8.6z"></path></svg
+      ><span>Support the project</span></a
+    ><button type="button" class="woo-icb woo-desk" aria-pressed="false" aria-label="Dark mode" data-theme-toggle>
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle cx="10" cy="10" r="6.5"></circle>
+        <path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"></path>
+      </svg></button
+    ><button type="button" class="woo-btn woo-btn-sm woo-header-menu" aria-expanded="false" aria-controls="woo-menu" data-menu-toggle>
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M4 6h12M4 10h12M4 14h12"></path></svg
+      ><span data-menu-label>Menu</span>
+    </button>
+  </div>
+  <nav id="woo-menu" class="woo-menu" hidden aria-label="Main">
+    <a class="woo-menu-item" href="/" aria-current="page">Home</a><a class="woo-menu-item" href="/datavis">Explore Data</a
+    ><a class="woo-menu-item" href="/insights">Insights</a><a class="woo-menu-item" href="/about">About</a
+    ><a class="woo-menu-item" href="/wooai">Ask AI<span class="woo-header-beta" style="margin-left: 8px">beta</span></a
+    ><button type="button" class="woo-menu-item woo-menu-switch" role="switch" data-theme-toggle aria-checked="false">
+      Dark mode<span class="woo-switch" aria-hidden="true"></span>
+    </button>
+    <div class="woo-menu-actions">
+      <a href="/sponsor" class="woo-btn woo-btn-primary woo-btn-block"
+        ><svg
+          width="16"
+          height="16"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M10 16.5S3.5 12.6 3.5 7.9A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.5 1.6c0 4.7-6.5 8.6-6.5 8.6z"></path></svg
+        ><span>Support the project</span></a
+      >
     </div>
   </nav>
 </header>
-  
-  <div class="cf-turnstile" 
-    data-sitekey="0x4AAAAAACBLTv9bEWI1GQF2" 
-    data-theme="auto" 
-    data-size="flexible" 
-    data-callback="onTurnstileSuccess"
-    data-error-callback="onTurnstileError"
-    data-expired-callback="onTurnstileExpired"
-    data-action="page_load_check">
+
+<main id="main" tabindex="-1">
+<section class="woo-wrap hm-hero" aria-labelledby="hero-h">
+  <div class="hm-hero-top">
+    <h1 id="hero-h">Trace products from ingredients to impacts.</h1>
+    <p class="hm-lead">Web of Origins is an open map of how products, ingredients, raw materials and industries connect, along with the environmental impacts associated with making them. See how your toothpaste might connect to quarrying, or your softgels to the slaughtering industry.</p>
   </div>
-  
-  <main class="wrapper">
-    <!-- Search CTA -->
-    <div id="large-search-panel">
-      <div class="large-search-headings">
-        <!-- <h2>Trace material origins</h2> -->
-        <h1 class="hero-heading">Trace material origins</h1>
-        <h3>Explore what’s inside products, where ingredients come from, how they connect, and the environmental impacts of the industries behind them.</h3>
-      </div>
-      <div tabindex="0" class="large-search-container" role="button" aria-label="Search input, please enter a keyword, for example, glucosamine, collagen, corn, China, and then press the GO button">
-        <input type="text" id="large-search-input" placeholder="E.g. glucosamine, collagen, corn, China" aria-label="Search input, please enter a keyword, for example, glucosamine, corn, jello, or China, and then press the GO button">
-        <button id="large-search-btn" class="primary-button" title="Search the Database"><span class="btn-label">Go</span><span class="btn-icon"><i class="fa-solid fa-magnifying-glass fa-float"></i></span></button>
-      </div>
-      <span><p class="microcopy">Latest entry: 'eggshell membrane'.</p></span>
-    </div>
-    
-    <!-- Search Results -->
-    <div id="search-results" class="card-container"></div>
 
-    <div class="cta-banner" role="region" aria-label="Explore the data visually">
-      <div class="cta-banner-content">
-        <div class="cta-copy">
-          <h2>Explore Data Visually</h2>
-          <p>View connections between products, materials, industries, and impacts in an interactive visualisation.</p>
+  <div class="hm-map" id="flow" data-state="landing" data-nodes="https://data.weboforigins.com/nodes.csv" data-edges="https://data.weboforigins.com/edges.csv">
+    <div class="hm-tb">
+      <form role="search" class="hm-form" action="/datavis">
+        <label for="home-q" class="woo-sr">Search Web of Origins</label>
+        <div class="woo-search">
+          <input id="home-q" type="search" autocomplete="off" aria-controls="home-q-list" placeholder="Search a product, ingredient, material or industry"><button type="submit" class="hm-bt" aria-label="Trace it"><span class="hm-bt-txt">Trace it</span><svg class="hm-bt-ic" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M13 13l4.5 4.5"></path></svg></button>
         </div>
-        <div class="cta-actions">
-          <button type="button" data-url="/datavis/" class="primary-button go-to-data-button" title="Open Data Visualisation">
-            Data Visualisation <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
-          </button>
-        </div>
+        <ul id="home-q-list" class="hm-list" aria-label="Suggestions" hidden></ul>
+        <p class="woo-sr" aria-live="polite" data-live></p>
+      </form>
+      <div class="hm-starts">
+        <span class="hm-starts-l">Start with</span>
+        <button type="button" class="woo-chip" aria-pressed="false" data-start="Glucosamine">Glucosamine</button>
+        <button type="button" class="woo-chip" aria-pressed="false" data-start="Corn">Corn</button>
+        <button type="button" class="woo-chip" aria-pressed="false" data-start="Calcium Carbonate (CaCO3)">Calcium Carbonate</button>
+        <button type="button" class="woo-chip" aria-pressed="false" data-start="Climate Change">Climate Change</button>
       </div>
     </div>
 
-
-    <section class="latest-insight">
-      <h2>Latest Insight</h2>
-      <p class="intro-text">Discover in-depth analysis on the origins, sourcing, efficacy, and environmental impacts of materials and consumer health products.</p>
-      <ul class="listing-grid latest-insight-grid">
-        
-        <li data-post-url="/insights/environmental-impacts/aquaculture-impacts-p2">
-          <img src="/src/Assets/aquaculture-p2-hero.webp" alt="Featured image for Aquaculture and Wild-Caught Fish: Feed Sources, Environmental Impacts and Sustainability" />
-          <div class="text-content">
-            <a href="/insights/environmental-impacts/aquaculture-impacts-p2" aria-label="Read more about Aquaculture and Wild-Caught Fish: Feed Sources, Environmental Impacts and Sustainability" title="Read more about Aquaculture and Wild-Caught Fish: Feed Sources, Environmental Impacts and Sustainability">
-              <h4>Aquaculture Impacts - Part 2</h4>
-            </a>
-            <span class="meta-block">
-              <!-- 
-              <p class="post-meta"><b>Industries:</b> aquaculture, salmon farming, shrimp farming, fishmeal and fish oil, and reduction fisheries</p>
-              
-              
-              <p class="post-meta"><b>Impacts:</b> overfishing, forage fish depletion, ecological disruption, food web disruption, climate vulnerability, and nutrient loss</p>
-               -->
-              
-              <p class="post-meta"><b>Topic:</b> Aquaculture: Food Security vs Ecological Trade-offs</p>
-              
-              
-              <p class="post-meta"><b>Tags:</b>
-                
-                <a class="tag-links" href="/browse-by-tags#aquaculture"
-                  aria-label="View insights tagged aquaculture" title="View insights tagged aquaculture">aquaculture</a>, 
-                
-                <a class="tag-links" href="/browse-by-tags#fishmeal"
-                  aria-label="View insights tagged fishmeal" title="View insights tagged fishmeal">fishmeal</a>, 
-                
-                <a class="tag-links" href="/browse-by-tags#fish-oil"
-                  aria-label="View insights tagged fish oil" title="View insights tagged fish oil">fish oil</a>, 
-                
-                <a class="tag-links" href="/browse-by-tags#forage-fish"
-                  aria-label="View insights tagged forage fish" title="View insights tagged forage fish">forage fish</a>, 
-                
-                <a class="tag-links" href="/browse-by-tags#reduction-fisheries"
-                  aria-label="View insights tagged reduction fisheries" title="View insights tagged reduction fisheries">reduction fisheries</a>, 
-                
-                <a class="tag-links" href="/browse-by-tags#fish-in-fish-out"
-                  aria-label="View insights tagged fish in fish out" title="View insights tagged fish in fish out">fish in fish out</a>, 
-                
-                <a class="tag-links" href="/browse-by-tags#fifo"
-                  aria-label="View insights tagged FIFO" title="View insights tagged FIFO">FIFO</a>, 
-                
-                <a class="tag-links" href="/browse-by-tags#anchoveta"
-                  aria-label="View insights tagged anchoveta" title="View insights tagged anchoveta">anchoveta</a>, 
-                
-                <a class="tag-links" href="/browse-by-tags#salmon-farming"
-                  aria-label="View insights tagged salmon farming" title="View insights tagged salmon farming">salmon farming</a>, 
-                
-                <a class="tag-links" href="/browse-by-tags#shrimp-farming"
-                  aria-label="View insights tagged shrimp farming" title="View insights tagged shrimp farming">shrimp farming</a>, 
-                
-                <a class="tag-links" href="/browse-by-tags#sustainable-seafood"
-                  aria-label="View insights tagged sustainable seafood" title="View insights tagged sustainable seafood">sustainable seafood</a>, 
-                
-                <a class="tag-links" href="/browse-by-tags#el-niño"
-                  aria-label="View insights tagged El Niño" title="View insights tagged El Niño">El Niño</a>
-                
-              </p>
-              
-            </span>
-            <p>Aquaculture is often presented as an alternative to overfishing, yet many farmed species still rely on wild-caught fish for feed. Explore where fishmeal and fish oil come from, how reduction fisheries affect marine ecosystems, how climate-driven events disrupt feed supplies, and how to make more informed seafood choices.</p>
-            <a href="/insights/environmental-impacts/aquaculture-impacts-p2" class="panel-cta" aria-label="Read more about Aquaculture and Wild-Caught Fish: Feed Sources, Environmental Impacts and Sustainability" title="Read more about Aquaculture and Wild-Caught Fish: Feed Sources, Environmental Impacts and Sustainability"><span class="icon icon-solid icon-chevron-right">Read More</span></a>
+    <div class="hm-stage">
+      <div class="hm-gh">
+        <div class="hm-gh-in">
+          <svg class="hm-svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="flow-t" focusable="false"><title id="flow-t">Empty preview. Search or pick a starting point to see how an entry connects.</title><line x1="10" x2="1190" y1="27" y2="27" class="hm-rule"></line><g data-web><path d="M75 215C150 215 150 195 225 195" class="hg-e"></path><path d="M75 215C150 215 150 291 225 291" class="hg-e"></path><path d="M75 311C150 311 150 195 225 195" class="hg-e"></path><path d="M75 311C150 311 150 291 225 291" class="hg-e"></path><path d="M75 311C150 311 150 387 225 387" class="hg-e"></path><path d="M225 195C300 195 300 167 375 167" class="hg-e"></path><path d="M225 195C300 195 300 263 375 263" class="hg-e"></path><path d="M225 291C300 291 300 167 375 167" class="hg-e"></path><path d="M225 291C300 291 300 263 375 263" class="hg-e"></path><path d="M225 291C300 291 300 359 375 359" class="hg-e"></path><path d="M225 387C300 387 300 263 375 263" class="hg-e"></path><path d="M225 387C300 387 300 359 375 359" class="hg-e"></path><path d="M375 167C450 167 450 243 525 243" class="hg-e"></path><path d="M375 263C450 263 450 243 525 243" class="hg-e"></path><path d="M375 263C450 263 450 339 525 339" class="hg-e"></path><path d="M375 359C450 359 450 243 525 243" class="hg-e"></path><path d="M375 359C450 359 450 339 525 339" class="hg-e"></path><path d="M525 243C600 243 600 167 675 167" class="hg-e"></path><path d="M525 243C600 243 600 263 675 263" class="hg-e"></path><path d="M525 243C600 243 600 359 675 359" class="hg-e"></path><path d="M525 339C600 339 600 263 675 263" class="hg-e"></path><path d="M525 339C600 339 600 359 675 359" class="hg-e"></path><path d="M675 167C750 167 750 195 825 195" class="hg-e"></path><path d="M675 167C750 167 750 291 825 291" class="hg-e"></path><path d="M675 263C750 263 750 195 825 195" class="hg-e"></path><path d="M675 263C750 263 750 291 825 291" class="hg-e"></path><path d="M675 263C750 263 750 387 825 387" class="hg-e"></path><path d="M675 359C750 359 750 291 825 291" class="hg-e"></path><path d="M675 359C750 359 750 387 825 387" class="hg-e"></path><path d="M825 195C900 195 900 215 975 215" class="hg-e"></path><path d="M825 195C900 195 900 311 975 311" class="hg-e"></path><path d="M825 291C900 291 900 215 975 215" class="hg-e"></path><path d="M825 291C900 291 900 311 975 311" class="hg-e"></path><path d="M825 387C900 387 900 311 975 311" class="hg-e"></path><path d="M975 215C1050 215 1050 243 1125 243" class="hg-e"></path><path d="M975 215C1050 215 1050 339 1125 339" class="hg-e"></path><path d="M975 311C1050 311 1050 243 1125 243" class="hg-e"></path><path d="M975 311C1050 311 1050 339 1125 339" class="hg-e"></path><g aria-hidden="true"><circle cx="75" cy="215" r="11" class="hg-n"></circle></g><g aria-hidden="true"><circle cx="75" cy="311" r="11" class="hg-n"></circle></g><g aria-hidden="true"><path d="M233 195L229 201.9L221 201.9L217 195L221 188.1L229 188.1Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M233 291L229 297.9L221 297.9L217 291L221 284.1L229 284.1Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M233 387L229 393.9L221 393.9L217 387L221 380.1L229 380.1Z" class="hg-n"></path></g><g aria-hidden="true"><rect x="367" y="159" width="16" height="16" rx="2" class="hg-n"></rect></g><g aria-hidden="true"><rect x="367" y="255" width="16" height="16" rx="2" class="hg-n"></rect></g><g aria-hidden="true"><rect x="367" y="351" width="16" height="16" rx="2" class="hg-n"></rect></g><g aria-hidden="true"><rect x="517" y="235" width="16" height="16" rx="2" class="hg-n"></rect></g><g aria-hidden="true"><rect x="517" y="331" width="16" height="16" rx="2" class="hg-n"></rect></g><g aria-hidden="true"><path d="M664.6 160.6L685.4 160.6L675 177.4Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M664.6 256.6L685.4 256.6L675 273.4Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M664.6 352.6L685.4 352.6L675 369.4Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M825 187L833 195L825 203L817 195Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M825 283L833 291L825 299L817 291Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M825 379L833 387L825 395L817 387Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M975 207L983 215L975 223L967 215Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M975 303L983 311L975 319L967 311Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M1125 235L1133 243L1125 251L1117 243Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M1125 331L1133 339L1125 347L1117 339Z" class="hg-n"></path></g></g></svg>
+          <div class="hm-heads" aria-hidden="true">
+            <span>Product</span><span>Contains</span><span>Made from</span><span>Sourced from</span><span>Supplied by</span><span>Associated with</span><span>Leading to</span><span>Resulting in</span>
           </div>
-        </li>
-        
+          <div class="hm-labels" aria-hidden="true" data-labels></div>
+        </div>
+      </div>
+      <div class="hm-gv">
+        <div class="hm-gv-in">
+          <svg class="hm-svg" viewBox="0 0 360 400" width="360" height="400" role="group" aria-labelledby="flow-tv" focusable="false"><title id="flow-tv"></title><g data-web></g></svg>
+          <div class="hm-labels" aria-hidden="true" data-labels></div>
+        </div>
+      </div>
+
+      <div class="woo-panel woo-panel-floating hm-pop">
+        <h2 class="hm-pop-h">Trace a substance’s pathway</h2>
+        <p class="hm-pop-p">Try one of these questions, or search above.</p>
+        <ul class="hm-tz-list">
+          <li><button type="button" class="hm-tz" data-start="Toothpaste"><svg class="h-chain" focusable="false" width="88" height="22" viewBox="0 0 88 22" aria-hidden="true"><path d="M8 11H80" class="hl-chain"></path><circle cx="8" cy="11" r="6.5" class="hf-product"></circle><path d="M37.5 11L34.75 15.76L29.25 15.76L26.5 11L29.25 6.24L34.75 6.24Z" class="hf-ingredient"></path><rect x="51" y="6.5" width="9" height="9" class="hf-source"></rect><path d="M80 5.5L85.5 11L80 16.5L74.5 11Z" class="hf-impact"></path></svg><span class="hm-tz-q">What links toothpaste to a quarry?</span><span class="hm-go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"></path></svg></span></button></li>
+          <li><button type="button" class="hm-tz" data-start="Crab Sticks"><svg class="h-chain" focusable="false" width="88" height="22" viewBox="0 0 88 22" aria-hidden="true"><path d="M8 11H80" class="hl-chain"></path><circle cx="8" cy="11" r="6.5" class="hf-product"></circle><path d="M37.5 11L34.75 15.76L29.25 15.76L26.5 11L29.25 6.24L34.75 6.24Z" class="hf-ingredient"></path><rect x="51" y="6.5" width="9" height="9" class="hf-source"></rect><path d="M80 5.5L85.5 11L80 16.5L74.5 11Z" class="hf-impact"></path></svg><span class="hm-tz-q">What do crab sticks have to do with commercial fishing?</span><span class="hm-go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"></path></svg></span></button></li>
+          <li><button type="button" class="hm-tz" data-start="Glucosamine"><svg class="h-chain" focusable="false" width="88" height="22" viewBox="0 0 88 22" aria-hidden="true"><path d="M8 11H80" class="hl-chain"></path><circle cx="8" cy="11" r="6.5" class="hf-product"></circle><path d="M37.5 11L34.75 15.76L29.25 15.76L26.5 11L29.25 6.24L34.75 6.24Z" class="hf-ingredient"></path><rect x="51" y="6.5" width="9" height="9" class="hf-source"></rect><path d="M80 5.5L85.5 11L80 16.5L74.5 11Z" class="hf-impact"></path></svg><span class="hm-tz-q">How might glucosamine relate to soil contamination?</span><span class="hm-go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"></path></svg></span></button></li>
+        </ul>
+      </div>
+
+      <div class="woo-panel woo-panel-floating hm-more" hidden>
+        <p><b>This is only a preview.</b> <span data-more></span></p>
+        <a class="woo-btn woo-btn-tertiary hm-more-a" href="/datavis" data-full><span>View the full flow<span class="woo-sr" data-full-sr></span></span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"></path></svg></a>
+      </div>
+    </div>
+
+    <div class="hm-cta">
+      <div class="hm-cta-copy">
+        <p class="hm-cta-h">Discover the full interactive map</p>
+        <p class="hm-cta-p">Web of Origins maps <span class="hm-count" data-count></span> entries so far, from products and ingredients to industries and impacts, and the database keeps growing.</p>
+      </div>
+      <div class="hm-cta-b">
+        <a href="/datavis" class="woo-btn woo-btn-primary"><span>Explore Data</span></a>
+        <a href="/datavis#browse" class="woo-btn"><span>Browse all substances</span></a>
+      </div>
+      <ul class="woo-legend hm-legend" aria-label="Legend">
+        <li><svg class="woo-marker" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><circle cx="5.5" cy="5.5" r="5.5" class="hf-product"></circle></svg>Product</li>
+        <li><svg class="woo-marker" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path d="M11 5.5L8.25 10.263L2.75 10.263L0 5.5L2.75 0.737L8.25 0.737Z" class="hf-ingredient"></path></svg>Ingredient</li>
+        <li><svg class="woo-marker" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><rect x="0.88" y="0.88" width="9.24" height="9.24" class="hf-source"></rect></svg>Source, raw material</li>
+        <li><svg class="woo-marker" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path d="M0 1.1L11 1.1L5.5 11Z" class="hf-industry"></path></svg>Industry</li>
+        <li><svg class="woo-marker" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path d="M5.5 0L11 5.5L5.5 11L0 5.5Z" class="hf-impact"></path></svg>Concern, consequence, impact</li>
+        <li><svg class="woo-marker" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><rect x="1.63" y="1.63" width="7.74" height="7.74" class="hm-hollow"></rect></svg>Outline: linked on one side only, or not yet linked</li>
+        <li><svg class="woo-marker" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><circle cx="5.5" cy="5.5" r="5.5" class="hf-sustainable"></circle></svg>Green: considered sustainable</li>
       </ul>
-      <a class="tertiary-button go-next" href="/insights" title="View All Insights">View All Insights <i class="fa-solid fa-arrow-right-long"></i></a>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <hr>
+<section class="woo-wrap woo-sec hm-why" aria-labelledby="why-h">
+  <h2 id="why-h" class="woo-section-title">Today’s products sit on long, tangled supply chains.</h2>
+  <p class="hm-intro">Industry links raw materials to finished goods through networks that span the globe. Most of that path is out of sight where we shop, which makes it hard to weigh up what a choice involves.</p>
+  <div class="hm-why-g">
+    <div class="hm-why-i">
+      <svg class="h-why-svg" focusable="false" width="96" height="76" viewBox="0 0 96 76" aria-hidden="true"><path d="M20 8L48 68M48 8L48 68M76 8L48 68" class="hl"></path><circle cx="20" cy="8" r="6" class="hf-product"></circle><circle cx="48" cy="8" r="6" class="hf-product"></circle><circle cx="76" cy="8" r="6" class="hf-product"></circle><path d="M55.5 68L51.8 74.5L44.2 74.5L40.5 68L44.2 61.5L51.8 61.5Z" class="hf-ingredient"></path></svg>
+      <h3>Shared ingredients across products</h3>
+      <p>One ingredient can turn up in products that seem to have nothing in common. Food, medicine, cosmetics and cleaning products share ingredients more often than you might think.</p>
+    </div>
+    <div class="hm-why-i">
+      <svg class="h-why-svg" focusable="false" width="96" height="76" viewBox="0 0 96 76" aria-hidden="true"><path d="M48 8L22 38M48 8L48 38M48 8L74 38M22 38L14 68M22 38L32 68M48 38L48 68M74 38L64 68M74 38L82 68" class="hl"></path><path d="M54.5 8L51.2 13.6L44.8 13.6L41.5 8L44.8 2.4L51.2 2.4Z" class="hf-ingredient"></path><rect x="17.5" y="33.5" width="9" height="9" class="hf-source"></rect><rect x="43.5" y="33.5" width="9" height="9" class="hf-source"></rect><rect x="69.5" y="33.5" width="9" height="9" class="hf-source"></rect><rect x="10.5" y="64.5" width="7" height="7" class="hf-source"></rect><rect x="28.5" y="64.5" width="7" height="7" class="hf-source"></rect><rect x="44.5" y="64.5" width="7" height="7" class="hf-source"></rect><rect x="60.5" y="64.5" width="7" height="7" class="hf-source"></rect><rect x="78.5" y="64.5" width="7" height="7" class="hf-source"></rect></svg>
+      <h3>Same substance, multiple sources</h3>
+      <p>The same chemical or biological substance can come from very different origins: animals, plants, minerals or microbes.</p>
+    </div>
+    <div class="hm-why-i">
+      <svg class="h-why-svg" focusable="false" width="96" height="76" viewBox="0 0 96 76" aria-hidden="true"><path d="M48 8L36 23M48 8L60 23M36 23L26 38M36 23L48 38M60 23L70 38M26 38L20 53M48 38L40 53M48 38L58 53M70 38L78 53M20 53L12 68M20 53L28 68M40 53L44 68M58 53L60 68M78 53L76 68M78 53L90 68" class="hl"></path><rect x="44.0" y="4.0" width="8" height="8" class="hf-source"></rect><path d="M31.1 20.0L40.9 20.0L36 27.9Z" class="hf-industry"></path><path d="M55.1 20.0L64.9 20.0L60 27.9Z" class="hf-industry"></path><path d="M26 34.0L30.0 38L26 42.0L22.0 38Z" class="hf-concern"></path><path d="M48 34.0L52.0 38L48 42.0L44.0 38Z" class="hf-concern"></path><path d="M70 34.0L74.0 38L70 42.0L66.0 38Z" class="hf-concern"></path><path d="M20 49.0L24.0 53L20 57.0L16.0 53Z" class="hf-consequence"></path><path d="M40 49.0L44.0 53L40 57.0L36.0 53Z" class="hf-consequence"></path><path d="M58 49.0L62.0 53L58 57.0L54.0 53Z" class="hf-consequence"></path><path d="M78 49.0L82.0 53L78 57.0L74.0 53Z" class="hf-consequence"></path><path d="M12 64.2L15.8 68L12 71.8L8.2 68Z" class="hf-impact"></path><path d="M28 64.2L31.8 68L28 71.8L24.2 68Z" class="hf-impact"></path><path d="M44 64.2L47.8 68L44 71.8L40.2 68Z" class="hf-impact"></path><path d="M60 64.2L63.8 68L60 71.8L56.2 68Z" class="hf-impact"></path><path d="M76 64.2L79.8 68L76 71.8L72.2 68Z" class="hf-impact"></path><path d="M90 64.2L93.8 68L90 71.8L86.2 68Z" class="hf-impact"></path></svg>
+      <h3>Industries with different impacts</h3>
+      <p>Each material source draws on different industries, and each industry comes with its own benefits, concerns and impacts.</p>
+    </div>
+  </div>
+</section>
 
-    <section class="center-cta-section no-background">
-      <h3>Support the Project</h3>
-      <p class="intro-text">Help grow the database and improve the platform. Your contribution helps keep the project alive.
+<section class="woo-wrap hm-mis" id="mission" aria-labelledby="mis-h">
+  <div class="hm-mis-hd">
+    <p>Web of Origins grew out of curiosity:</p>
+    <h2 id="mis-h" class="woo-section-title">What is in the things we use, and where does it all come from?</h2>
+  </div>
+  <div class="hm-mis-g">
+    <div class="woo-panel woo-inverse">
+      <p class="woo-panel-kicker"><span><svg focusable="false" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="4.5" cy="11" r="2.5"></circle><rect x="15" y="2.5" width="5" height="5"></rect><path d="M17.5 14l3.2 3.2-3.2 3.2-3.2-3.2z"></path><path d="M7 10c3.5 0 3.5-5 8-5M7 12c3.5 0 3.5 5.2 7.2 5.2"></path></svg></span>Interactive map</p>
+      <h3>Mapping materials and their origins</h3>
+      <p class="woo-panel-body">See how products, ingredients, raw materials and industries connect, from their origins to their impacts.</p>
+      <ul class="woo-panel-list">
+        <li>Search any product, substance, material, industry or country</li>
+        <li>Follow a route up to its origins and down to its impacts</li>
+        <li>See how industries connect in an intricate network</li>
+      </ul>
+      <div class="woo-panel-action"><a href="/datavis" class="woo-btn woo-btn-primary"><span>Explore Data</span></a></div>
+    </div>
+    <div class="woo-panel">
+      <p class="woo-panel-kicker"><span><svg focusable="false" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 2.5h8.5L18 7v12.5H5z"></path><path d="M13.5 2.5V7H18"></path><path d="M8 11h7M8 14h7M8 17h4.5" stroke-linecap="round"></path></svg></span>In-depth articles</p>
+      <h3>Telling the full story, from all sides</h3>
+      <p class="woo-panel-body">Dig into human-written articles about environmental issues, product safety and sustainable production.</p>
+      <ul class="woo-panel-list">
+        <li>Weigh up the evidence on how safe products are and how well they work</li>
+        <li>Trace where materials come from, and the benefits and trade-offs of each source</li>
+        <li>Explore environmental and social issues from different angles</li>
+      </ul>
+      <div class="woo-panel-action"><a href="/insights" class="woo-btn"><span>Read Insights</span></a></div>
+    </div>
+  </div>
+  <div class="hm-pr-g">
+    <div class="hm-pr-i">
+      <h3>Curated, evidence-based data<svg focusable="false" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.5"></circle><path d="M6.6 10.2l2.3 2.3 4.5-4.9"></path></svg></h3>
+      <p>Every entry and article draws on credible sources you can check.</p>
+    </div>
+    <div class="hm-pr-i">
+      <h3>Human work, AI-assisted<svg focusable="false" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4.3C9.3 3.2 7.6 2.9 6.5 3.8 5.1 3.6 3.8 4.7 3.8 6.2 2.6 6.9 2.2 8.5 2.9 9.6 2.3 10.8 2.7 12.4 3.9 13 4 14.6 5.5 15.8 7.1 15.5 7.8 16.5 9.3 16.7 10 15.8"></path><path d="M10 4.3C10.7 3.2 12.4 2.9 13.5 3.8 14.9 3.6 16.2 4.7 16.2 6.2 17.4 6.9 17.8 8.5 17.1 9.6 17.7 10.8 17.3 12.4 16.1 13 16 14.6 14.5 15.8 12.9 15.5 12.2 16.5 10.7 16.7 10 15.8"></path><path d="M10 4.3V15.8M10 7.6L6.6 7.2M10 7.6L13.4 7.2M10 11.6L6.4 12M10 11.6L13.6 12" stroke-width="1.15"></path><circle cx="10" cy="7.6" r="1.05" fill="currentColor" stroke="none"></circle><circle cx="10" cy="11.6" r="1.05" fill="currentColor" stroke="none"></circle><circle cx="6.6" cy="7.2" r="1.05" fill="currentColor" stroke="none"></circle><circle cx="13.4" cy="7.2" r="1.05" fill="currentColor" stroke="none"></circle><circle cx="6.4" cy="12" r="1.05" fill="currentColor" stroke="none"></circle><circle cx="13.6" cy="12" r="1.05" fill="currentColor" stroke="none"></circle></svg></h3>
+      <p>AI speeds up the work. People remain the minds behind all of it.</p>
+    </div>
+    <div class="hm-pr-i">
+      <h3>Multiple perspectives<svg focusable="false" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7.2" r="4.6"></circle><circle cx="6.9" cy="12.6" r="4.6"></circle><circle cx="13.1" cy="12.6" r="4.6"></circle></svg></h3>
+      <p>No agenda. A deeper understanding is the surest way to make informed decisions.</p>
+    </div>
+  </div>
+</section>
+
+<div class="woo-wrap woo-sec"><section class="woo-ins" id="insights" aria-labelledby="insights-h">
+  <div class="woo-ins-hd">
+    <h2 id="insights-h" class="woo-section-title">Latest insights</h2>
+    <a href="/insights" class="woo-btn woo-btn-tertiary woo-btn-sm woo-ins-all"><span>All insights</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10h12M11 5.5 15.5 10 11 14.5"></path></svg></a>
+  </div><article class="woo-ins-feat">
+    <div class="woo-ins-feat-img"><img src="/src/Assets/aquaculture-p2-hero.webp" alt="An aerial view of fishing boats scattered across the Pacific Ocean near Lima, Peru. Image by Joem Castillo (Pexels)"></div>
+    <div class="woo-ins-feat-body">
+      <p class="woo-ins-series"><span class="woo-ins-label">Latest</span>Food security vs. ecological trade-offs</p>
+      <h3 class="woo-ins-feat-title"><a href="/insights/environmental-impacts/aquaculture-impacts-p2">Aquaculture Impacts - Part 2</a></h3>
+      <p class="woo-ins-summary">Aquaculture is often presented as an alternative to overfishing, yet many farmed species still rely on wild-caught fish for feed. Explore where fishmeal and fish oil come from, how reduction fisheries affect marine ecosystems, how climate-driven events disrupt feed supplies, and how to make more informed seafood choices.</p>
+      <div class="woo-tags woo-ins-tags"><a class="woo-tag" href="/browse-by-tags#aquaculture">aquaculture</a><a class="woo-tag" href="/browse-by-tags#fishmeal">fishmeal</a><a class="woo-tag" href="/browse-by-tags#fish-oil">fish oil</a><a class="woo-tag woo-tag-more" href="/insights/environmental-impacts/aquaculture-impacts-p2" aria-label="9 more tags, see the article">+9 more</a></div>
+      <a href="/insights/environmental-impacts/aquaculture-impacts-p2" class="woo-btn woo-btn-md woo-ins-read"><span>Read the article<span class="woo-sr">: Aquaculture Impacts - Part 2</span></span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10h12M11 5.5 15.5 10 11 14.5"></path></svg></a>
+    </div>
+    <a class="woo-art-read woo-ins-read-m" href="/insights/environmental-impacts/aquaculture-impacts-p2" aria-label="Read the article Aquaculture Impacts - Part 2">Read the article<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10h12M11 5.5 15.5 10 11 14.5"></path></svg></a>
+  </article><div class="woo-ins-g"><article class="woo-art-c"><div class="woo-art">
+      <div class="woo-art-img"><img src="/src/Assets/aquaculture-p1-hero.webp" alt="Circular Fish farm - Image by SINAL Multimédia, Pexels" loading="lazy"></div>
+      <div class="woo-art-body">
+        <p class="woo-art-series">Food security vs. ecological trade-offs</p>
+        <h3 class="woo-art-title"><a href="/insights/environmental-impacts/aquaculture-impacts-p1">Aquaculture Impacts - Part 1</a></h3>
+        <div class="woo-tags"><a class="woo-tag" href="/browse-by-tags#aquaculture">aquaculture</a><a class="woo-tag woo-wide" href="/browse-by-tags#shrimp-farming">shrimp farming</a><a class="woo-tag woo-tag-more woo-wide" href="/insights/environmental-impacts/aquaculture-impacts-p1" aria-label="7 more tags, see the article">+7 more</a><a class="woo-tag woo-tag-more woo-narrow" href="/insights/environmental-impacts/aquaculture-impacts-p1" aria-label="8 more tags, see the article">+8 more</a></div>
+        <a class="woo-icb" href="/insights/environmental-impacts/aquaculture-impacts-p1" aria-label="Read Aquaculture Impacts - Part 1"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10h12M11 5.5 15.5 10 11 14.5"></path></svg></a>
+      </div>
+      <a class="woo-art-read" href="/insights/environmental-impacts/aquaculture-impacts-p1" aria-label="Read the article Aquaculture Impacts - Part 1">Read the article<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10h12M11 5.5 15.5 10 11 14.5"></path></svg></a>
+    </div></article><article class="woo-art-c"><div class="woo-art">
+      <div class="woo-art-img"><img src="/src/Assets/glucosamine-primary-sources.webp" alt="Glucosamine primary sources - AI-generated image" loading="lazy"></div>
+      <div class="woo-art-body">
+        <p class="woo-art-series">Sources and sustainability</p>
+        <h3 class="woo-art-title"><a href="/insights/dietary-supplements/glucosamine-sources-and-impacts">Glucosamine Sources and Impacts</a></h3>
+        <div class="woo-tags"><a class="woo-tag" href="/browse-by-tags#glucosamine">glucosamine</a><a class="woo-tag woo-wide" href="/browse-by-tags#dietary-supplements">dietary supplements</a><a class="woo-tag woo-tag-more woo-wide" href="/insights/dietary-supplements/glucosamine-sources-and-impacts" aria-label="12 more tags, see the article">+12 more</a><a class="woo-tag woo-tag-more woo-narrow" href="/insights/dietary-supplements/glucosamine-sources-and-impacts" aria-label="13 more tags, see the article">+13 more</a></div>
+        <a class="woo-icb" href="/insights/dietary-supplements/glucosamine-sources-and-impacts" aria-label="Read Glucosamine Sources and Impacts"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10h12M11 5.5 15.5 10 11 14.5"></path></svg></a>
+      </div>
+      <a class="woo-art-read" href="/insights/dietary-supplements/glucosamine-sources-and-impacts" aria-label="Read the article Glucosamine Sources and Impacts">Read the article<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10h12M11 5.5 15.5 10 11 14.5"></path></svg></a>
+    </div></article></div>
+  <div class="woo-ins-all-m"><a href="/insights" class="woo-btn woo-btn-block"><span>All insights</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10h12M11 5.5 15.5 10 11 14.5"></path></svg></a></div>
+</section>
+</div>
+<div class="woo-wrap woo-sec"><div class="woo-askai">
+  <div class="woo-askai-copy woo-inverse">
+    <p class="woo-askai-kicker">Ask AI<span class="woo-askai-beta">beta</span></p>
+    <h2 id="ask-h">Ask anything, in your own words.</h2>
+    <p class="woo-askai-body">
+      Ask AI draws information from both the Web of Origins database and the internet, so it can cover broader topics and entries the map
+      doesn’t have yet.
+    </p>
+    <a href="https://web-of-origins-ai.vercel.app/" class="woo-btn" target="_blank" rel="noopener"
+      ><span>Ask a question<span class="woo-sr"> (opens the Ask AI app)</span></span
+      ><svg
+        width="16"
+        height="16"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M8 4H4v12h12v-4"></path>
+        <path d="M11 3h6v6M17 3l-8 8"></path></svg
+    ></a>
+  </div>
+  <div
+    class="woo-askai-ex"
+    role="img"
+    aria-label="Example of Ask AI: the question where does vitamin D in supplements come from, answered with a small map from vitamin D supplements to vitamin D3, then lanolin, fish liver oil and lichen, then sheep farming and fisheries, and a short answer that names its sources"
+  >
+    <div class="woo-askai-card" aria-hidden="true">
+      <p class="woo-askai-q">Where does vitamin D in supplements come from?</p>
+      <div class="woo-askai-map">
+        <div>
+          <svg viewBox="0 0 400 140" width="400" height="140">
+            <path d="M36 70C83 70 83 70 117 70" style="fill: none; stroke: var(--node-ingredient); stroke-width: 2"></path>
+            <path d="M134 70C185 70 185 24 230 24" style="fill: none; stroke: var(--node-source); stroke-width: 2"></path>
+            <path d="M134 70C185 70 185 70 230 70" style="fill: none; stroke: var(--node-source); stroke-width: 2"></path>
+            <path
+              d="M134 70C185 70 185 116 230 116"
+              style="fill: none; stroke: var(--node-source); stroke-width: 2; stroke-dasharray: 4 3"
+            ></path>
+            <path
+              d="M246 24C300 24 300 40 334 40"
+              style="fill: none; stroke: var(--node-industry); stroke-width: 2; stroke-opacity: 0.75"
+            ></path>
+            <path
+              d="M246 70C300 70 300 100 334 100"
+              style="fill: none; stroke: var(--node-industry); stroke-width: 2; stroke-opacity: 0.75"
+            ></path>
+            <circle cx="36" cy="70" r="11" style="fill: var(--node-product)"></circle>
+            <path d="M135 70L130.5 77.8L121.5 77.8L117 70L121.5 62.2L130.5 62.2Z" style="fill: var(--node-ingredient)"></path>
+            <rect x="231" y="17" width="14" height="14" style="fill: var(--node-source)"></rect>
+            <rect x="231" y="63" width="14" height="14" style="fill: var(--node-source)"></rect>
+            <rect
+              x="232"
+              y="110"
+              width="12"
+              height="12"
+              style="fill: var(--stage); stroke: var(--node-source); stroke-width: 2; stroke-dasharray: 3 2"
+            ></rect>
+            <path d="M334.6 33.6L355.4 33.6L345 50.4Z" style="fill: var(--node-industry)"></path>
+            <path d="M334.6 93.6L355.4 93.6L345 110.4Z" style="fill: var(--node-industry)"></path>
+          </svg>
+          <div class="woo-askai-nl">
+            <span style="position: absolute; left: 9%; top: 61%; transform: translateX(-50%); width: 64px; text-align: center"
+              >Vitamin D supplements</span
+            ><span style="position: absolute; left: 31.5%; top: 61%; transform: translateX(-50%); text-align: center; width: 64px"
+              >Vitamin D3</span
+            ><span style="position: absolute; left: 59.5%; top: 23%; transform: translateX(-50%)">Lanolin</span
+            ><span style="position: absolute; left: 59.5%; top: 56%; transform: translateX(-50%); white-space: nowrap">Fish liver oil</span
+            ><span style="position: absolute; left: 63%; top: 78%">Lichen</span
+            ><span style="position: absolute; left: 86%; top: 37%; transform: translateX(-50%); white-space: nowrap">Sheep farming</span
+            ><span style="position: absolute; left: 86%; top: 80%; transform: translateX(-50%)">Fisheries</span>
+          </div>
+        </div>
+      </div>
+      <p class="woo-askai-a">
+        Most vitamin D3 is made from lanolin, the grease in sheep’s wool. Fish liver oil and lichen, a plant-based option, are other
+        sources.
       </p>
-      <button class="secondary-button donate-button" data-url="/sponsor" title="Contribute to the Project">Donate</button>
-    </section>
+      <ul class="woo-askai-src">
+        <li><i></i>Web of Origins database</li>
+        <li><i class="web"></i>Web search</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+<section class="woo-wrap hm-sup" id="support" aria-labelledby="sup-h">
+  <div class="hm-sup-in">
+    <div class="hm-tree" role="img" aria-label="An abstract tree of entries growing upward, fading out at the top where new branches are still to be traced"><svg class="h-tree-svg" focusable="false" viewBox="0 0 620 280" width="620" height="280"><defs><linearGradient id="woo-grow" gradientUnits="userSpaceOnUse" x1="0" y1="270" x2="0" y2="0"><stop offset="0" class="hs90"></stop><stop offset="0.4" class="hs70"></stop><stop offset="0.72" class="hs28"></stop><stop offset="1" class="hs0"></stop></linearGradient></defs><path d="M310.0 268C310.0 241.0 184.0 241.0 184.0 214M310.0 268C310.0 237.0 310.0 237.0 310.0 206M310.0 268C310.0 241.0 436.0 241.0 436.0 214M184.0 214C184.0 186.0 119.6 186.0 119.6 158M184.0 214C184.0 182.0 220.4 182.0 220.4 150M310.0 206C310.0 177.0 284.8 177.0 284.8 148M310.0 206C310.0 176.0 340.8 176.0 340.8 146M436.0 214C436.0 183.0 399.6 183.0 399.6 152M436.0 214C436.0 187.0 503.2 187.0 503.2 160M119.6 158C119.6 131.0 72.0 131.0 72.0 104M119.6 158C119.6 127.0 139.2 127.0 139.2 96M220.4 150C220.4 121.0 198.0 121.0 198.0 92M220.4 150C220.4 125.0 248.4 125.0 248.4 100M284.8 148C284.8 118.0 290.4 118.0 290.4 88M340.8 146C340.8 120.0 332.4 120.0 332.4 94M340.8 146C340.8 116.0 380.0 116.0 380.0 86M399.6 152C399.6 124.0 419.2 124.0 419.2 96M503.2 160C503.2 132.0 466.8 132.0 466.8 104M503.2 160C503.2 134.0 548.0 134.0 548.0 108M72.0 104C72.0 80.0 52.4 80.0 52.4 56M72.0 104C72.0 80.0 91.6 80.0 91.6 56M139.2 96C139.2 72.0 119.6 72.0 119.6 48M139.2 96C139.2 72.0 158.8 72.0 158.8 48M198.0 92C198.0 68.0 178.4 68.0 178.4 44M198.0 92C198.0 68.0 217.6 68.0 217.6 44M248.4 100C248.4 76.0 228.8 76.0 228.8 52M248.4 100C248.4 76.0 268.0 76.0 268.0 52M290.4 88C290.4 64.0 270.8 64.0 270.8 40M290.4 88C290.4 64.0 310.0 64.0 310.0 40M332.4 94C332.4 70.0 312.8 70.0 312.8 46M332.4 94C332.4 70.0 352.0 70.0 352.0 46M380.0 86C380.0 62.0 360.4 62.0 360.4 38M380.0 86C380.0 62.0 399.6 62.0 399.6 38M419.2 96C419.2 72.0 399.6 72.0 399.6 48M419.2 96C419.2 72.0 438.8 72.0 438.8 48M466.8 104C466.8 80.0 447.2 80.0 447.2 56M466.8 104C466.8 80.0 486.4 80.0 486.4 56M548.0 108C548.0 84.0 528.4 84.0 528.4 60M548.0 108C548.0 84.0 567.6 84.0 567.6 60M52.4 56C52.4 39.0 41.2 39.0 41.2 22M119.6 48C119.6 31.0 108.4 31.0 108.4 14M178.4 44C178.4 27.0 167.2 27.0 167.2 10M228.8 52C228.8 35.0 217.6 35.0 217.6 18M270.8 40C270.8 23.0 259.6 23.0 259.6 6M312.8 46C312.8 29.0 324.0 29.0 324.0 12M360.4 38C360.4 21.0 371.6 21.0 371.6 4M399.6 48C399.6 31.0 410.8 31.0 410.8 14M447.2 56C447.2 39.0 458.4 39.0 458.4 22M528.4 60C528.4 43.0 539.6 43.0 539.6 26M91.6 56C91.6 39.0 80.4 39.0 80.4 22M178.4 44C178.4 27.0 167.2 27.0 167.2 10M268.0 52C268.0 35.0 256.8 35.0 256.8 18M312.8 46C312.8 29.0 324.0 29.0 324.0 12M399.6 38C399.6 21.0 410.8 21.0 410.8 4M447.2 56C447.2 39.0 458.4 39.0 458.4 22M567.6 60C567.6 43.0 578.8 43.0 578.8 26" class="hl-grow"></path><circle cx="310.0" cy="268" r="10" class="hf-product"></circle><path d="M193.0 214L188.5 221.8L179.5 221.8L175.0 214L179.5 206.2L188.5 206.2Z" class="hf-ingredient"></path><path d="M319.0 206L314.5 213.8L305.5 213.8L301.0 206L305.5 198.2L314.5 198.2Z" class="hf-ingredient"></path><path d="M445.0 214L440.5 221.8L431.5 221.8L427.0 214L431.5 206.2L440.5 206.2Z" class="hf-sustainable"></path><rect x="113.1" y="151.5" width="13" height="13" class="hf-source"></rect><rect x="213.9" y="143.5" width="13" height="13" class="hf-source"></rect><rect x="278.3" y="141.5" width="13" height="13" class="hf-source"></rect><rect x="334.3" y="139.5" width="13" height="13" class="hf-sustainable"></rect><rect x="393.1" y="145.5" width="13" height="13" class="hf-source"></rect><rect x="496.7" y="153.5" width="13" height="13" class="hf-source"></rect><path d="M72.0 97.8L78.2 104L72.0 110.2L65.8 104Z" class="hf-concern ho70"></path><path d="M132.7 92.0L145.7 92.0L139.2 102.5Z" class="hf-industry ho70"></path><path d="M191.5 88.0L204.5 88.0L198.0 98.5Z" class="hf-industry ho70"></path><path d="M248.4 93.8L254.6 100L248.4 106.2L242.2 100Z" class="hf-consequence ho70"></path><path d="M283.9 84.0L296.9 84.0L290.4 94.5Z" class="hf-industry ho70"></path><path d="M325.9 90.0L338.9 90.0L332.4 100.5Z" class="hf-sustainable ho70"></path><path d="M373.5 82.0L386.5 82.0L380.0 92.5Z" class="hf-industry ho70"></path><path d="M419.2 89.8L425.4 96L419.2 102.2L413.0 96Z" class="hf-impact ho70"></path><path d="M460.3 100.0L473.3 100.0L466.8 110.5Z" class="hf-industry ho70"></path><path d="M548.0 101.8L554.2 108L548.0 114.2L541.8 108Z" class="hf-consequence ho70"></path><circle cx="52.4" cy="56" r="3.2" class="hf-mut ho32"></circle><circle cx="91.6" cy="56" r="3.2" class="hf-mut ho32"></circle><circle cx="119.6" cy="48" r="3.2" class="hf-mut ho32"></circle><circle cx="158.8" cy="48" r="3.2" class="hf-mut ho32"></circle><circle cx="178.4" cy="44" r="3.2" class="hf-mut ho32"></circle><circle cx="217.6" cy="44" r="3.2" class="hf-mut ho32"></circle><circle cx="228.8" cy="52" r="3.2" class="hf-mut ho32"></circle><circle cx="268.0" cy="52" r="3.2" class="hf-mut ho32"></circle><circle cx="270.8" cy="40" r="3.2" class="hf-mut ho32"></circle><circle cx="310.0" cy="40" r="3.2" class="hf-mut ho32"></circle><circle cx="312.8" cy="46" r="3.2" class="hf-mut ho32"></circle><circle cx="352.0" cy="46" r="3.2" class="hf-mut ho32"></circle><circle cx="360.4" cy="38" r="3.2" class="hf-mut ho32"></circle><circle cx="399.6" cy="38" r="3.2" class="hf-mut ho32"></circle><circle cx="399.6" cy="48" r="3.2" class="hf-mut ho32"></circle><circle cx="438.8" cy="48" r="3.2" class="hf-mut ho32"></circle><circle cx="447.2" cy="56" r="3.2" class="hf-mut ho32"></circle><circle cx="486.4" cy="56" r="3.2" class="hf-mut ho32"></circle><circle cx="528.4" cy="60" r="3.2" class="hf-mut ho32"></circle><circle cx="567.6" cy="60" r="3.2" class="hf-mut ho32"></circle><circle cx="41.2" cy="22" r="2.2" class="hf-mut ho16"></circle><circle cx="108.4" cy="14" r="2.2" class="hf-mut ho16"></circle><circle cx="167.2" cy="10" r="2.2" class="hf-mut ho16"></circle><circle cx="217.6" cy="18" r="2.2" class="hf-mut ho16"></circle><circle cx="259.6" cy="6" r="2.2" class="hf-mut ho16"></circle><circle cx="324.0" cy="12" r="2.2" class="hf-mut ho16"></circle><circle cx="371.6" cy="4" r="2.2" class="hf-mut ho16"></circle><circle cx="410.8" cy="14" r="2.2" class="hf-mut ho16"></circle><circle cx="458.4" cy="22" r="2.2" class="hf-mut ho16"></circle><circle cx="539.6" cy="26" r="2.2" class="hf-mut ho16"></circle><circle cx="80.4" cy="22" r="2.2" class="hf-mut ho16"></circle><circle cx="167.2" cy="10" r="2.2" class="hf-mut ho16"></circle><circle cx="256.8" cy="18" r="2.2" class="hf-mut ho16"></circle><circle cx="324.0" cy="12" r="2.2" class="hf-mut ho16"></circle><circle cx="410.8" cy="4" r="2.2" class="hf-mut ho16"></circle><circle cx="458.4" cy="22" r="2.2" class="hf-mut ho16"></circle><circle cx="578.8" cy="26" r="2.2" class="hf-mut ho16"></circle></svg></div>
+    <h2 id="sup-h" class="woo-section-title">Fuel the mission.</h2>
+    <p>Research takes time. Your support helps us maintain the site and keep the map growing and free for everyone.</p>
+    <a href="/sponsor" class="woo-btn"><span>Donate</span></a>
+  </div>
+</section>
 
-
-    <div id="particles-js"></div>
 
 </main>
-
-<!-- Floating AI Button -->
-<button id="ai-float-btn" class="ai-float-btn" aria-label="Ask AI" title="Open AI Window">
-    <span><i class="fa-solid fa-brain fa-fade"></i> Ask AI (beta)</span>
-</button>
-<footer>
-  <div class="footer-main-container">
-    <div class="footer-left-content">
-      <a href="/" class="footer-logo" aria-label="Go to the Web of Origins home page" title="Go to the Web of Origins home page"></a>
-      <div class="footer-links">
-        <a href="/" aria-label="Go to the home page" title="Go to the home page">Home</a>
-        <a href="/about" aria-label="Learn more about Web of Origins" title="Learn more about Web of Origins">About</a>
-        <a href="/datavis" aria-label="View the data visualization" title="View the data visualization">Data</a>
-        <a href="/insights" aria-label="Read the latest insights" title="Read the latest insights">Insights</a>
-        <a href="/glossary" aria-label="Open the glossary" title="Open the glossary">Glossary</a>
-        <a href="mailto:weboforigins@gmail.com" aria-label="Email Web of Origins" title="Email Web of Origins">Contact</a>
-        <a href="/sponsor" aria-label="Support Web of Origins" title="Support Web of Origins">Donate</a>
-        <span>|</span>
-        <a href="/wooai" id="special-footer-link" style="font-weight: 600;" aria-label="Ask AI beta" title="Ask AI beta">Ask AI (beta)</a>
-      </div>
+<footer class="woo-footer">
+  <div class="woo-footer-top">
+    <div class="woo-footer-brand">
+      <img class="woo-only-light" src="/assets/brand/wordmark-light.svg" alt="Web of Origins" width="157" height="28" /><img
+        class="woo-only-dark"
+        src="/assets/brand/wordmark-dark.svg"
+        alt="Web of Origins"
+        width="157"
+        height="28"
+      />
+      <p>An open map of what products are made of, where those materials come from, and what they may lead to.</p>
+      <a href="/datavis" class="woo-btn woo-btn-primary woo-btn-md"><span>Explore Data</span></a>
     </div>
-    <div class="footer-socials">
-      <a href="https://twitter.com/WebOfOrigins" target="_blank" rel="noopener noreferrer" aria-label="Open Web of Origins on X in a new tab" title="Open Web of Origins on X in a new tab"><i class="fa-brands fa-x-twitter fa-lg"></i></a>
-      <a href="https://www.facebook.com/WebOfOrigins" target="_blank" rel="noopener noreferrer" aria-label="Open Web of Origins on Facebook in a new tab" title="Open Web of Origins on Facebook in a new tab"><i class="fa-brands fa-facebook-f fa-lg"></i></a>
-      <a href="https://www.linkedin.com/company/weboforigins" target="_blank" rel="noopener noreferrer" aria-label="Open Web of Origins on LinkedIn in a new tab" title="Open Web of Origins on LinkedIn in a new tab"><i
-          class="fa-brands fa-linkedin-in fa-lg"></i></a>
+    <div class="woo-footer-cols">
+      <nav aria-label="Explore">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/datavis">Explore Data</a></li>
+          <li><a href="/insights">Insights</a></li>
+          <li><a href="/wooai">Ask AI (beta)</a></li>
+          <li><a href="/glossary">Glossary</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/sponsor">Support the project</a></li>
+          <li><a href="mailto:weboforigins@gmail.com">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="woo-footer-follow" aria-label="Follow">
+        <h2>Follow</h2>
+        <ul class="woo-footer-social">
+          <li>
+            <a class="woo-icb" href="https://twitter.com/WebOfOrigins" rel="noopener"
+              ><span aria-hidden="true" style="font: 700 16px/1 var(--font-sans)">X</span><span class="woo-sr">Web of Origins on X</span></a
+            >
+          </li>
+          <li>
+            <a class="woo-icb" href="https://www.facebook.com/WebOfOrigins" rel="noopener"
+              ><span aria-hidden="true" style="font: 700 16px/1 var(--font-sans)">f</span
+              ><span class="woo-sr">Web of Origins on Facebook</span></a
+            >
+          </li>
+          <li>
+            <a class="woo-icb" href="https://www.linkedin.com/company/weboforigins" rel="noopener"
+              ><span aria-hidden="true" style="font: 700 16px/1 var(--font-sans)">in</span
+              ><span class="woo-sr">Web of Origins on LinkedIn</span></a
+            >
+          </li>
+        </ul>
+      </nav>
     </div>
   </div>
-
-  <div class="footer-bottom">
-    <div class="footer-copyright">© 2026 Web of Origins</div>
-    <span class="short-vertical-divider"></span>
-    <div class="footer-bottom-links">
-      <a href="/licensing" aria-label="Read the licensing information" title="Read the licensing information">License</a>
-      <a href="/disclaimer" aria-label="Read the disclaimer" title="Read the disclaimer">Disclaimer</a>
-      <a href="/privacy" aria-label="Read the privacy policy" title="Read the privacy policy">Privacy</a>
+  <div class="woo-footer-bottom">
+    <div class="woo-footer-bottom-in">
+      <span style="display: inline-flex; align-items: center; gap: 10px"
+        ><img class="woo-only-light" src="/assets/brand/mark-light.svg" alt="" width="18" height="18" /><img
+          class="woo-only-dark"
+          src="/assets/brand/mark-dark.svg"
+          alt=""
+          width="18"
+          height="18"
+        /><span>© 2026 Web of Origins. Licensed CC BY-NC 4.0.</span></span
+      ><span class="woo-footer-legal"
+        ><a href="/licensing">License</a><a href="/disclaimer">Disclaimer</a><a href="/privacy">Privacy</a></span
+      >
     </div>
   </div>
 </footer>
 
-  <script>
-    // 3. The callback function to send the token to your server
-    function turnstileCallback(token) {
-      fetch('/validate-turnstile', { // Matches the backend handler path
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token: token })
-      })
-        .then(response => response.json())
-        .then(data => {
-          if (data.success) {
-            console.log('Turnstile successfully verified. You can now enable site features.');
-            // Example: Hide the Turnstile widget after success
-            document.querySelector('.cf-turnstile').style.display = 'none';
-          } else {
-            console.error('Verification failed:', data.errors);
-          }
-        })
-        .catch(error => console.error('Error communicating with verification endpoint:', error));
-    }
-  </script>
-
-
-    <!-- Vis.js JavaScript -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.9/dist/vis-network.min.js"></script>
-    <!-- Papa Parse for CSV parsing -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
-    
-    <script src="/src/vis-script.js?v=1.6.3" type="text/javascript"></script>
-    <script src="/src/particles.min.js"></script>
-    
-    <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        loadDataForSearch(() => {
-          initLargeSearch();   // ← Critical: call after data loads
-        });
-      });
-    </script>
-    
-
-    <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"
-    integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
-<script src="/src/script.js?v1.2.9" type="text/javascript"></script>
+<script src="/src/site.js" defer></script>
+<script src="/src/home-preview.js" defer></script>
 
 </body>
 </html>

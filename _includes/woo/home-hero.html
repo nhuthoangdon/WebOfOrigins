@@ -1,0 +1,81 @@
+{%- comment -%} Homepage sections 1 and 2: hero and map block. Behavior in src/home-preview.js. {%- endcomment -%}
+{%- capture arrow -%}<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"></path></svg>{%- endcapture -%}
+<section class="woo-wrap hm-hero" aria-labelledby="hero-h">
+  <div class="hm-hero-top">
+    <h1 id="hero-h">Trace products from ingredients to impacts.</h1>
+    <p class="hm-lead">Web of Origins is an open map of how products, ingredients, raw materials and industries connect, along with the environmental impacts associated with making them. See how your toothpaste might connect to quarrying, or your softgels to the slaughtering industry.</p>
+  </div>
+
+  <div class="hm-map" id="flow" data-state="landing" data-nodes="https://data.weboforigins.com/nodes.csv" data-edges="https://data.weboforigins.com/edges.csv">
+    <div class="hm-tb">
+      <form role="search" class="hm-form" action="/datavis">
+        <label for="home-q" class="woo-sr">Search Web of Origins</label>
+        <div class="woo-search">
+          <input id="home-q" type="search" autocomplete="off" aria-controls="home-q-list" placeholder="Search a product, ingredient, material or industry"><button type="submit" class="hm-bt" aria-label="Trace it"><span class="hm-bt-txt">Trace it</span><svg class="hm-bt-ic" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M13 13l4.5 4.5"></path></svg></button>
+        </div>
+        <ul id="home-q-list" class="hm-list" aria-label="Suggestions" hidden></ul>
+        <p class="woo-sr" aria-live="polite" data-live></p>
+      </form>
+      <div class="hm-starts">
+        <span class="hm-starts-l">Start with</span>
+        <button type="button" class="woo-chip" aria-pressed="false" data-start="Glucosamine">Glucosamine</button>
+        <button type="button" class="woo-chip" aria-pressed="false" data-start="Corn">Corn</button>
+        <button type="button" class="woo-chip" aria-pressed="false" data-start="Calcium Carbonate (CaCO3)">Calcium Carbonate</button>
+        <button type="button" class="woo-chip" aria-pressed="false" data-start="Climate Change">Climate Change</button>
+      </div>
+    </div>
+
+    <div class="hm-stage">
+      <div class="hm-gh">
+        <div class="hm-gh-in">
+          <svg class="hm-svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="flow-t" focusable="false"><title id="flow-t">Empty preview. Search or pick a starting point to see how an entry connects.</title><line x1="10" x2="1190" y1="27" y2="27" class="hm-rule"></line><g data-web><path d="M75 215C150 215 150 195 225 195" class="hg-e"></path><path d="M75 215C150 215 150 291 225 291" class="hg-e"></path><path d="M75 311C150 311 150 195 225 195" class="hg-e"></path><path d="M75 311C150 311 150 291 225 291" class="hg-e"></path><path d="M75 311C150 311 150 387 225 387" class="hg-e"></path><path d="M225 195C300 195 300 167 375 167" class="hg-e"></path><path d="M225 195C300 195 300 263 375 263" class="hg-e"></path><path d="M225 291C300 291 300 167 375 167" class="hg-e"></path><path d="M225 291C300 291 300 263 375 263" class="hg-e"></path><path d="M225 291C300 291 300 359 375 359" class="hg-e"></path><path d="M225 387C300 387 300 263 375 263" class="hg-e"></path><path d="M225 387C300 387 300 359 375 359" class="hg-e"></path><path d="M375 167C450 167 450 243 525 243" class="hg-e"></path><path d="M375 263C450 263 450 243 525 243" class="hg-e"></path><path d="M375 263C450 263 450 339 525 339" class="hg-e"></path><path d="M375 359C450 359 450 243 525 243" class="hg-e"></path><path d="M375 359C450 359 450 339 525 339" class="hg-e"></path><path d="M525 243C600 243 600 167 675 167" class="hg-e"></path><path d="M525 243C600 243 600 263 675 263" class="hg-e"></path><path d="M525 243C600 243 600 359 675 359" class="hg-e"></path><path d="M525 339C600 339 600 263 675 263" class="hg-e"></path><path d="M525 339C600 339 600 359 675 359" class="hg-e"></path><path d="M675 167C750 167 750 195 825 195" class="hg-e"></path><path d="M675 167C750 167 750 291 825 291" class="hg-e"></path><path d="M675 263C750 263 750 195 825 195" class="hg-e"></path><path d="M675 263C750 263 750 291 825 291" class="hg-e"></path><path d="M675 263C750 263 750 387 825 387" class="hg-e"></path><path d="M675 359C750 359 750 291 825 291" class="hg-e"></path><path d="M675 359C750 359 750 387 825 387" class="hg-e"></path><path d="M825 195C900 195 900 215 975 215" class="hg-e"></path><path d="M825 195C900 195 900 311 975 311" class="hg-e"></path><path d="M825 291C900 291 900 215 975 215" class="hg-e"></path><path d="M825 291C900 291 900 311 975 311" class="hg-e"></path><path d="M825 387C900 387 900 311 975 311" class="hg-e"></path><path d="M975 215C1050 215 1050 243 1125 243" class="hg-e"></path><path d="M975 215C1050 215 1050 339 1125 339" class="hg-e"></path><path d="M975 311C1050 311 1050 243 1125 243" class="hg-e"></path><path d="M975 311C1050 311 1050 339 1125 339" class="hg-e"></path><g aria-hidden="true"><circle cx="75" cy="215" r="11" class="hg-n"></circle></g><g aria-hidden="true"><circle cx="75" cy="311" r="11" class="hg-n"></circle></g><g aria-hidden="true"><path d="M233 195L229 201.9L221 201.9L217 195L221 188.1L229 188.1Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M233 291L229 297.9L221 297.9L217 291L221 284.1L229 284.1Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M233 387L229 393.9L221 393.9L217 387L221 380.1L229 380.1Z" class="hg-n"></path></g><g aria-hidden="true"><rect x="367" y="159" width="16" height="16" rx="2" class="hg-n"></rect></g><g aria-hidden="true"><rect x="367" y="255" width="16" height="16" rx="2" class="hg-n"></rect></g><g aria-hidden="true"><rect x="367" y="351" width="16" height="16" rx="2" class="hg-n"></rect></g><g aria-hidden="true"><rect x="517" y="235" width="16" height="16" rx="2" class="hg-n"></rect></g><g aria-hidden="true"><rect x="517" y="331" width="16" height="16" rx="2" class="hg-n"></rect></g><g aria-hidden="true"><path d="M664.6 160.6L685.4 160.6L675 177.4Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M664.6 256.6L685.4 256.6L675 273.4Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M664.6 352.6L685.4 352.6L675 369.4Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M825 187L833 195L825 203L817 195Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M825 283L833 291L825 299L817 291Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M825 379L833 387L825 395L817 387Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M975 207L983 215L975 223L967 215Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M975 303L983 311L975 319L967 311Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M1125 235L1133 243L1125 251L1117 243Z" class="hg-n"></path></g><g aria-hidden="true"><path d="M1125 331L1133 339L1125 347L1117 339Z" class="hg-n"></path></g></g></svg>
+          <div class="hm-heads" aria-hidden="true">
+            <span>Product</span><span>Contains</span><span>Made from</span><span>Sourced from</span><span>Supplied by</span><span>Associated with</span><span>Leading to</span><span>Resulting in</span>
+          </div>
+          <div class="hm-labels" aria-hidden="true" data-labels></div>
+        </div>
+      </div>
+      <div class="hm-gv">
+        <div class="hm-gv-in">
+          <svg class="hm-svg" viewBox="0 0 360 400" width="360" height="400" role="group" aria-labelledby="flow-tv" focusable="false"><title id="flow-tv"></title><g data-web></g></svg>
+          <div class="hm-labels" aria-hidden="true" data-labels></div>
+        </div>
+      </div>
+
+      <div class="woo-panel woo-panel-floating hm-pop">
+        <h2 class="hm-pop-h">Trace a substance’s pathway</h2>
+        <p class="hm-pop-p">Try one of these questions, or search above.</p>
+        <ul class="hm-tz-list">
+          <li><button type="button" class="hm-tz" data-start="Toothpaste"><svg class="h-chain" focusable="false" width="88" height="22" viewBox="0 0 88 22" aria-hidden="true"><path d="M8 11H80" class="hl-chain"></path><circle cx="8" cy="11" r="6.5" class="hf-product"></circle><path d="M37.5 11L34.75 15.76L29.25 15.76L26.5 11L29.25 6.24L34.75 6.24Z" class="hf-ingredient"></path><rect x="51" y="6.5" width="9" height="9" class="hf-source"></rect><path d="M80 5.5L85.5 11L80 16.5L74.5 11Z" class="hf-impact"></path></svg><span class="hm-tz-q">What links toothpaste to a quarry?</span><span class="hm-go">{{ arrow }}</span></button></li>
+          <li><button type="button" class="hm-tz" data-start="Crab Sticks"><svg class="h-chain" focusable="false" width="88" height="22" viewBox="0 0 88 22" aria-hidden="true"><path d="M8 11H80" class="hl-chain"></path><circle cx="8" cy="11" r="6.5" class="hf-product"></circle><path d="M37.5 11L34.75 15.76L29.25 15.76L26.5 11L29.25 6.24L34.75 6.24Z" class="hf-ingredient"></path><rect x="51" y="6.5" width="9" height="9" class="hf-source"></rect><path d="M80 5.5L85.5 11L80 16.5L74.5 11Z" class="hf-impact"></path></svg><span class="hm-tz-q">What do crab sticks have to do with commercial fishing?</span><span class="hm-go">{{ arrow }}</span></button></li>
+          <li><button type="button" class="hm-tz" data-start="Glucosamine"><svg class="h-chain" focusable="false" width="88" height="22" viewBox="0 0 88 22" aria-hidden="true"><path d="M8 11H80" class="hl-chain"></path><circle cx="8" cy="11" r="6.5" class="hf-product"></circle><path d="M37.5 11L34.75 15.76L29.25 15.76L26.5 11L29.25 6.24L34.75 6.24Z" class="hf-ingredient"></path><rect x="51" y="6.5" width="9" height="9" class="hf-source"></rect><path d="M80 5.5L85.5 11L80 16.5L74.5 11Z" class="hf-impact"></path></svg><span class="hm-tz-q">How might glucosamine relate to soil contamination?</span><span class="hm-go">{{ arrow }}</span></button></li>
+        </ul>
+      </div>
+
+      <div class="woo-panel woo-panel-floating hm-more" hidden>
+        <p><b>This is only a preview.</b> <span data-more></span></p>
+        <a class="woo-btn woo-btn-tertiary hm-more-a" href="/datavis" data-full><span>View the full flow<span class="woo-sr" data-full-sr></span></span>{{ arrow }}</a>
+      </div>
+    </div>
+
+    <div class="hm-cta">
+      <div class="hm-cta-copy">
+        <p class="hm-cta-h">Discover the full interactive map</p>
+        <p class="hm-cta-p">Web of Origins maps <span class="hm-count" data-count></span> entries so far, from products and ingredients to industries and impacts, and the database keeps growing.</p>
+      </div>
+      <div class="hm-cta-b">
+        <a href="/datavis" class="woo-btn woo-btn-primary"><span>Explore Data</span></a>
+        <a href="/datavis#browse" class="woo-btn"><span>Browse all substances</span></a>
+      </div>
+      <ul class="woo-legend hm-legend" aria-label="Legend">
+        <li><svg class="woo-marker" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><circle cx="5.5" cy="5.5" r="5.5" class="hf-product"></circle></svg>Product</li>
+        <li><svg class="woo-marker" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path d="M11 5.5L8.25 10.263L2.75 10.263L0 5.5L2.75 0.737L8.25 0.737Z" class="hf-ingredient"></path></svg>Ingredient</li>
+        <li><svg class="woo-marker" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><rect x="0.88" y="0.88" width="9.24" height="9.24" class="hf-source"></rect></svg>Source, raw material</li>
+        <li><svg class="woo-marker" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path d="M0 1.1L11 1.1L5.5 11Z" class="hf-industry"></path></svg>Industry</li>
+        <li><svg class="woo-marker" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path d="M5.5 0L11 5.5L5.5 11L0 5.5Z" class="hf-impact"></path></svg>Concern, consequence, impact</li>
+        <li><svg class="woo-marker" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><rect x="1.63" y="1.63" width="7.74" height="7.74" class="hm-hollow"></rect></svg>Outline: linked on one side only, or not yet linked</li>
+        <li><svg class="woo-marker" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><circle cx="5.5" cy="5.5" r="5.5" class="hf-sustainable"></circle></svg>Green: considered sustainable</li>
+      </ul>
+    </div>
+  </div>
+</section>

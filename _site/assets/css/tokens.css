@@ -1,4 +1,4 @@
-/* Web of Origins — generated from tokens.json */
+/* Web of Origins tokens. This file is the source: change values here, nowhere else. */
 :root, [data-theme="light"] {
   --bg: #edeef7; /* Page ground: a cool lavender-blue white in light, a blue-black in dark. Body text (ink) 15.4:1 light, 14.9:1 dark. */
   --panel: #f4f5fb; /* Raised panels: tool bars, card bodies, footer, floating cards. In light mode it sits midway between bg and the pure-white stage, so cards, the map frame and the stage inside it read as three distinct layers. */
@@ -93,30 +93,30 @@
   --space-6: 24px; /* Card grid gaps; panel padding on desktop. */
   --space-7: 32px; /* Column gaps in three-up rows. */
   --space-8: 40px; /* Hero headline to the map; large card padding. */
-  --space-9: 56px; /* Footer top padding; mobile gap between linked sections. */
-  --space-10: 72px; /* Section spacing on phones; hero top padding. */
-  --space-11: 96px; /* Footer top margin; support section spacing. */
-  --space-12: 120px; /* Section spacing on desktop. */
+  --space-9: 48px; /* Footer top padding; mobile gap between linked sections. */
+  --space-10: 64px; /* Section spacing on phones; hero top padding. */
+  --space-11: 88px; /* Footer top margin; support section spacing. */
+  --space-12: 104px; /* Section spacing on desktop. */
   --radius-sm: 6px; /* Rows inside menus and lists (search suggestions, teaser rows). */
   --radius-md: 8px; /* Cards, panels, the map frame. */
   --radius-lg: 10px; /* Floating panels over the map; suggestion list. */
   --radius-pill: 999px; /* All buttons, chips, tags and the search field: controls are always pills or circles. */
   --container-max: 1440px; /* Max content width, centred. */
   --gutter: max(16px, 3vw); /* Page side padding at every width. */
-  --breakpoint-compact: 820px; /* Container width at which the header collapses to a Menu button, cards stack and the map turns vertical. Use a container query on the page root. */
-  --control-sm: 36px; /* Chip height. */
+  --breakpoint-compact: 820px; /* Container width at which cards stack, paddings tighten and the map turns vertical. The header collapses to a Menu button earlier, at 1068px. Use a container query on the page root. */
+  --control-sm: 34px; /* Chip height. */
   --control-md: 44px; /* Minimum touch target: icon buttons, header buttons, footer links on phones. */
-  --control-lg: 52px; /* Search field and main call-to-action buttons. */
+  --control-lg: 48px; /* Search field and main call-to-action buttons. */
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "IBM Plex Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --text-display: 400 80px/1.02 var(--font-display); /* Page headline (h1), one per page. Fluid: clamp(42px, 5.6vw, 80px). Balance the wrap. */
-  --text-heading-1: 400 48px/1.08 var(--font-display); /* Section headings (h2). Fluid: clamp(32px, 3.6vw, 48px). */
-  --text-heading-2: 400 32px/1.1 var(--font-display); /* Feature card and panel titles (h3); featured article title at clamp(30px, 3vw, 40px). */
-  --text-heading-3: 400 26px/1.2 var(--font-display); /* Item titles in three-up rows; mobile heading for floating panels (24px). */
-  --text-heading-4: 400 22px/1.2 var(--font-display); /* Compact card titles: article cards, CTA bar title (24px). */
-  --text-lead: 400 19px/1.55 var(--font-sans); /* Hero intro paragraph beside the headline; ink-muted, max 46ch. */
-  --text-body-lg: 400 17px/1.55 var(--font-sans); /* Section intros (18px) and feature card copy. */
+  --text-display: 400 60px/1.05 var(--font-display); /* Page headline (h1), one per page. Fluid: clamp(36px, 4.2vw, 60px), tracking -0.02em. Balance the wrap. */
+  --text-heading-1: 400 46px/1.1 var(--font-display); /* Section headings (h2). Fluid: clamp(30px, 3.2vw, 46px), tracking -0.012em. */
+  --text-heading-2: 400 30px/1.12 var(--font-display); /* Feature card and panel titles (h3); featured article title at clamp(28px, 2.6vw, 36px). */
+  --text-heading-3: 400 24px/1.2 var(--font-display); /* Item titles in three-up rows; mobile heading for floating panels (22px). */
+  --text-heading-4: 400 20px/1.25 var(--font-display); /* Compact card titles: article cards, CTA bar title (22px). */
+  --text-lead: 400 18px/1.55 var(--font-sans); /* Hero intro paragraph beside the headline; ink-muted, max 46ch. */
+  --text-body-lg: 400 17px/1.55 var(--font-sans); /* Section intros and feature card copy. */
   --text-body: 400 16px/1.55 var(--font-sans); /* Default body text. Max line length about 65ch. */
   --text-body-sm: 400 15px/1.5 var(--font-sans); /* Lists, nav links, form text, footer intro. */
   --text-label: 600 14px/1.4 var(--font-sans); /* Buttons, footer column heads, meta lines (weight 400 for meta). */
@@ -127,42 +127,42 @@
 }
 .display {
   font-family: var(--font-display);
-  font-size: 80px;
-  line-height: 1.02;
+  font-size: 60px;
+  line-height: 1.05;
   font-weight: 400;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 .heading-1 {
   font-family: var(--font-display);
-  font-size: 48px;
-  line-height: 1.08;
+  font-size: 46px;
+  line-height: 1.1;
   font-weight: 400;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.012em;
 }
 .heading-2 {
   font-family: var(--font-display);
-  font-size: 32px;
-  line-height: 1.1;
+  font-size: 30px;
+  line-height: 1.12;
   font-weight: 400;
   letter-spacing: 0;
 }
 .heading-3 {
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 24px;
   line-height: 1.2;
   font-weight: 400;
   letter-spacing: 0;
 }
 .heading-4 {
   font-family: var(--font-display);
-  font-size: 22px;
-  line-height: 1.2;
+  font-size: 20px;
+  line-height: 1.25;
   font-weight: 400;
   letter-spacing: 0;
 }
 .lead {
   font-family: var(--font-sans);
-  font-size: 19px;
+  font-size: 18px;
   line-height: 1.55;
   font-weight: 400;
   letter-spacing: 0;

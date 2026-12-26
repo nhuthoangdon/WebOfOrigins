@@ -617,5 +617,5 @@ function noteDate(r){var t=Date.parse(r.headers.get('Last-Modified')||'');if(!t|
  u.innerHTML='Last updated: <time datetime="'+new Date(t).toISOString().slice(0,10)+'">'+new Date(t).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})+'</time>';u.hidden=false;}
 Promise.all([fetch(atlasEl.dataset.nodes||'nodes.csv').then(function(r){if(!r.ok)throw 0;noteDate(r);return r.text();}),fetch(atlasEl.dataset.edges||'edges.csv').then(function(r){if(!r.ok)throw 0;noteDate(r);return r.text();})])
 .then(function(a){init(parse(a[0]),parse(a[1]));})
-.catch(function(){$('#load').textContent='The data files could not be loaded. Please try again in a moment.';});
+.catch(function(){$('#load').textContent='We couldn’t load the entries just now. Please try again in a few minutes.';});
 })();

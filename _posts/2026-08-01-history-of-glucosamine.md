@@ -2,6 +2,7 @@
 title: "What is Glucosamine: From Lobster Shells to One of the Most Popular Joint Health Supplements"
 short_title: "The story of Glucosamine"
 topic: "Glucosamine: history, benefits, debates, clinical evidence, and effectiveness explained"
+series: "Glucosamine explained"
 description: "Discover the history of glucosamine, its role in joint health, and how it became a widely used supplement. Learn about its forms, uses, and what scientific evidence says about its effectiveness."
 part: "Part 1"
 date: 2026-08-01
