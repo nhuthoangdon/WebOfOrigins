@@ -218,7 +218,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 
 [data-theme="dark"] .woo-only-dark { display: block !important; }
 
 /* AskAIPanel: the Ask AI band on every page. An inverse ground for the copy, with an un-inverted example card beside it. */
-.woo-askai { display: flex; flex-wrap: wrap; gap: 28px 56px; align-items: center; background: var(--inverse-bg); color: var(--inverse-ink); border-radius: var(--radius-md); padding: clamp(24px, 3.4vw, 48px); box-sizing: border-box; }
+.woo-askai { container-type: inline-size; display: flex; flex-wrap: wrap; gap: 28px 56px; align-items: center; background: var(--inverse-bg); color: var(--inverse-ink); border-radius: var(--radius-md); padding: clamp(24px, 3.4vw, 48px); box-sizing: border-box; }
 .woo-askai-copy { flex: 1 1 380px; min-width: 0; background: transparent; }
 .woo-askai-kicker { margin: 0 0 10px; font: 600 15px/1.4 var(--font-sans); }
 .woo-askai-beta { font: 500 11px var(--font-mono); border: 1px solid var(--edge); border-radius: var(--radius-pill); padding: 1px 7px; margin-left: 6px; }
@@ -237,6 +237,12 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 
 .woo-askai-src i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); box-sizing: border-box; }
 .woo-askai-src i.web { background: transparent; border: 1.5px solid var(--ink-muted); }
 .woo-askai-compact .woo-askai-ex { display: none; }
+/* Stacked: below 876px of inner width (380 copy + 56 gap + 440 card) the card drops under the copy, so both are centered. At 440px and less the card fills the panel and the copy stays left-aligned. */
+@container (min-width: 440.02px) and (max-width: 875.98px) {
+  .woo-askai:not(.woo-askai-compact) > .woo-askai-copy { flex-basis: 100%; text-align: center; }
+  .woo-askai:not(.woo-askai-compact) .woo-askai-body { margin-left: auto; margin-right: auto; }
+  .woo-askai:not(.woo-askai-compact) > .woo-askai-ex { margin-left: auto; margin-right: auto; }
+}
 
 /* InsightsSection */
 .woo-ins-hd { display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
@@ -262,6 +268,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 
 /* Photo above the text */
 @media (max-width: 1079px) { .woo-ins-feat { flex-direction: column; min-height: 440px; } .woo-ins-feat-img { flex: 0 1000 clamp(180px, 66vw, 360px); min-height: clamp(48px, 12vh, 120px); } .woo-ins-feat-body { flex: 0 1 auto; } }
 @media (max-width: 600px) { .woo-ins-summary { -webkit-line-clamp: 3; line-clamp: 3; } .woo-ins-tags { margin-bottom: 0; } }
+/* Short phones: 65vh leaves too little room for the photo, so the photo keeps a height a little above the ArticleCard photos, the summary is cut at 2 lines and the card takes the height of its content. */
+@media (max-width: 480px) and (max-height: 850px) { .woo-ins-feat { max-height: none; } .woo-ins-feat-img { flex: none; height: 56vw; } .woo-ins-summary { -webkit-line-clamp: 2; line-clamp: 2; } }
 @media (max-width: 820px) { .woo-ins-hd { margin-bottom: 20px; } .woo-ins-all { display: none; } .woo-ins-all-m { display: block; } .woo-ins-read { display: none; } .woo-ins-feat-body { padding-bottom: 20px; } .woo-ins-feat .woo-ins-read-m { display: flex; flex: none; margin-top: auto; } .woo-ins-g { margin-top: 16px; gap: 16px; } }
 
 /* Phones: a single primary or secondary call to action runs full width; tertiary buttons sit at the right. */
