@@ -241,8 +241,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 
 /* InsightsSection */
 .woo-ins-hd { display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
 .woo-ins-intro { flex: 1 0 100%; margin: 0; font-size: 15px; color: var(--ink-muted); }
-/* Featured card height: min-height and max-height are set on the card itself. The photo fills its box and never sets the height; the summary is cut at 6 lines, and gives up more room if the card still reaches its maximum, so the title, tags and link always stay whole. */
-.woo-ins-feat { box-sizing: border-box; min-height: 360px; max-height: 480px; display: flex; border: 1px solid var(--ink); border-radius: var(--radius-md); background: var(--panel); overflow: hidden; }
+/* Featured card height: min-height and max-height are set on the card itself. The photo fills its box and never sets the height; the summary is cut at 6 lines (3 on phones). If the card reaches its maximum, a photo above the text shrinks first, then the summary, so the title, tags and link stay whole. On very short screens min-height wins over 65vh for the same reason. */
+.woo-ins-feat { box-sizing: border-box; min-height: 360px; max-height: 65vh; display: flex; border: 1px solid var(--ink); border-radius: var(--radius-md); background: var(--panel); overflow: hidden; }
 .woo-ins-feat-img { flex: 1 1 520px; background: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 14px), var(--stage); display: flex; align-items: center; justify-content: center; font: 400 13px var(--font-mono); color: var(--ink-muted); }
 .woo-ins-feat-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .woo-ins-feat-img { position: relative; }
@@ -254,13 +254,14 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 
 .woo-ins-feat-title { margin: 0 0 12px; font: 400 clamp(28px, 2.6vw, 36px)/1.12 var(--font-display); letter-spacing: -0.01em; }
 .woo-ins-feat-title a { color: inherit; text-decoration: none; }
 .woo-ins-feat-title a:hover { text-decoration: underline; }
-.woo-ins-summary { margin: 0 0 20px; font-size: 16px; color: var(--ink-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
+.woo-ins-summary { margin: 0 0 20px; font-size: 16px; color: var(--ink-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) top / 100% round(down, 100% + 2px, 1lh) no-repeat; mask: linear-gradient(#000 0 0) top / 100% round(down, 100% + 2px, 1lh) no-repeat; } /* The mask hides a half-cut last line when the summary shrinks */
 .woo-ins-feat-body > :not(.woo-ins-summary) { flex-shrink: 0; }
 .woo-ins-tags { margin-bottom: 24px; }
 .woo-ins-g { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px; }
 .woo-ins-all-m { display: none; margin-top: 16px; }
 /* Photo above the text */
-@media (max-width: 1079px) { .woo-ins-feat { flex-direction: column; min-height: 560px; max-height: 820px; } .woo-ins-feat-img { flex: none; height: clamp(180px, 66vw, 360px); } .woo-ins-feat-body { flex: 0 1 auto; } }
+@media (max-width: 1079px) { .woo-ins-feat { flex-direction: column; min-height: 440px; } .woo-ins-feat-img { flex: 0 1000 clamp(180px, 66vw, 360px); min-height: clamp(48px, 12vh, 120px); } .woo-ins-feat-body { flex: 0 1 auto; } }
+@media (max-width: 600px) { .woo-ins-summary { -webkit-line-clamp: 3; line-clamp: 3; } .woo-ins-tags { margin-bottom: 0; } }
 @media (max-width: 820px) { .woo-ins-hd { margin-bottom: 20px; } .woo-ins-all { display: none; } .woo-ins-all-m { display: block; } .woo-ins-read { display: none; } .woo-ins-feat-body { padding-bottom: 20px; } .woo-ins-feat .woo-ins-read-m { display: flex; flex: none; margin-top: auto; } .woo-ins-g { margin-top: 16px; gap: 16px; } }
 
 /* Phones: a single primary or secondary call to action runs full width; tertiary buttons sit at the right. */
