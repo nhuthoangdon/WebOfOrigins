@@ -38,6 +38,15 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !menu.hidden) { setMenu(false); btn.focus(); }
   });
+  /* A tap outside the header closes the menu. A click, so scrolling doesn't close it. Listening on each block of the page
+     and not on document, because iOS Safari sends no click to document for a tap on plain text. */
+  var header = menu.closest('header');
+  [].forEach.call(document.body.children, function (el) {
+    if (el !== header) el.addEventListener('click', function () { if (!menu.hidden) setMenu(false); });
+  });
+  if (header) header.addEventListener('click', function (e) {
+    if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) setMenu(false);
+  });
   /* the menu belongs to the compact layout only */
   window.addEventListener('resize', function () {
     if (!menu.hidden && getComputedStyle(btn).display === 'none') setMenu(false);

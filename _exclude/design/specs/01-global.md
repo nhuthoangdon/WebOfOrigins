@@ -76,7 +76,7 @@ Motion is minimal: 150ms on the menu switch, 120ms on the expand arrow, 600ms ea
 
 The layout changes once, at 820px (`--breakpoint-compact`). The header is the exception: it switches to the Menu button at 1068px, before its items wrap.
 
-- **Header:** 60px bar with the logo and a Menu button. The menu opens in place and pushes the page down: Home, Explore Data, Insights, About, Ask AI (beta), Dark mode switch, then a full-width Support the project button. Rows are 48px. Below 360px the logo shrinks to 28px tall.
+- **Header:** 60px bar with the logo and a Menu button. The menu opens in place and pushes the page down: Home, Explore Data, Insights, About, Ask AI (beta), Dark mode switch, then a full-width Support the project button. Rows are 48px. Menu, Escape or a tap outside closes it. Below 360px the logo shrinks to 28px tall.
 - **Side padding:** 16px (`--gutter` does this).
 - **Buttons:** one primary or secondary button is full width. Two stack, each full width. A tertiary button sits at the right.
 - **Panels:** the Ask AI example card goes under its text.

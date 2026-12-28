@@ -60,7 +60,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 
 
 /* States: button, icon button, chip, search button. Keep this order: open, hover, pressed, selected, busy, disabled. */
 .woo-btn, .woo-icb, .woo-chip { transition: background-color .14s ease-out, border-color .14s ease-out, color .14s ease-out; }
-.woo-btn > span + svg { transition: transform .14s ease-out; } /* an icon after the label: arrow or external */
+.woo-btn > span + svg, .woo-art .woo-icb svg { transition: transform .14s ease-out; } /* an icon after the label (arrow or external), and the round arrow on article cards */
 
 .woo-btn[aria-expanded="true"] { background-color: color-mix(in srgb, var(--edge) 18%, transparent); }
 
@@ -69,7 +69,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 
   .woo-icb:hover, .woo-chip:hover { border-color: currentColor; }
   .woo-btn-primary:hover { background-color: var(--brand-ink); color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand-edge); }
   .woo-btn-tertiary:hover { background-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
-  .woo-btn:hover > span + svg { transform: translateX(3px); }
+  .woo-btn:hover > span + svg, .woo-art .woo-icb:hover svg { transform: translateX(3px); }
 }
 
 .woo-btn:active, .woo-icb:active, .woo-chip:active { background-color: color-mix(in srgb, var(--edge) 34%, transparent); transition-duration: 0s; }
@@ -96,8 +96,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 
 .woo-btn:is(:disabled, [aria-disabled="true"]) > span + svg { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .woo-btn, .woo-icb, .woo-chip, .woo-search button, .woo-btn > span + svg { transition: none; }
-  .woo-btn:hover > span + svg { transform: none; }
+  .woo-btn, .woo-icb, .woo-chip, .woo-search button, .woo-btn > span + svg, .woo-art .woo-icb svg { transition: none; }
+  .woo-btn:hover > span + svg, .woo-art .woo-icb:hover svg { transform: none; }
   .woo-btn[aria-busy="true"], .woo-search [aria-busy="true"] { animation: none; background-position: 0 0; }
 }
 
@@ -112,7 +112,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 
 .woo-panel-floating { border-radius: var(--radius-lg); box-shadow: var(--shadow-float); padding: 22px 20px 20px; }
 .woo-panel-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font: 600 15px/1.4 var(--font-sans); color: inherit; }
 .woo-panel-kicker span { display: inline-flex; color: var(--accent); }
-.woo-panel h3 { margin: 0 0 10px; font: 400 30px/1.12 var(--font-display); }
+.woo-panel h3 { margin: 0 0 10px; font: 400 clamp(24px, 2.1vw, 30px)/1.12 var(--font-display); }
 .woo-panel-body { margin: 0 0 18px; font-size: 17px; }
 .woo-panel-list { margin: 0 0 24px; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 15px; }
 .woo-panel-list li { display: flex; gap: 10px; }
@@ -126,7 +126,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 
 .woo-art-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .woo-art-body { flex: 1 1 220px; min-width: 0; padding: 20px 72px 20px 20px; position: relative; display: flex; flex-direction: column; justify-content: center; }
 .woo-art-series { margin: 0 0 8px; font: 600 13px/1.4 var(--font-sans); color: var(--ink); }
-.woo-art-title { margin: 0 0 8px; font: 400 20px/1.25 var(--font-display); }
+.woo-art-title { margin: 0 0 8px; font: 400 clamp(18px, 1.4vw, 20px)/1.25 var(--font-display); }
 .woo-art-title a { color: inherit; text-decoration: none; }
 .woo-art-title a:hover { text-decoration: underline; }
 .woo-art .woo-icb { position: absolute; right: 18px; top: 50%; margin-top: -22px; }
@@ -134,6 +134,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 
 @container (max-width: 520px) {
   .woo-art { flex-direction: column; }
   .woo-art-img { flex: none; min-height: 128px; }
+  .woo-art-img img { height: auto; min-height: 128px; aspect-ratio: 2 / 1; }
   .woo-art-body { padding: 18px 20px; }
   .woo-art .woo-icb { display: none; }
   .woo-art-read { display: flex; }
@@ -222,7 +223,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 
 .woo-askai-copy { flex: 1 1 380px; min-width: 0; background: transparent; }
 .woo-askai-kicker { margin: 0 0 10px; font: 600 15px/1.4 var(--font-sans); }
 .woo-askai-beta { font: 500 11px var(--font-mono); border: 1px solid var(--edge); border-radius: var(--radius-pill); padding: 1px 7px; margin-left: 6px; }
-.woo-askai h2 { margin: 0 0 12px; font: 400 clamp(28px, 2.8vw, 40px)/1.12 var(--font-display); letter-spacing: -0.01em; }
+.woo-askai h2 { margin: 0 0 12px; font: 400 clamp(26px, 2.8vw, 40px)/1.12 var(--font-display); letter-spacing: -0.01em; }
 .woo-askai-body { margin: 0 0 24px; max-width: 52ch; font-size: 17px; color: var(--ink-muted); }
 .woo-askai-ex { flex: 0 1 440px; min-width: 0; }
 .woo-askai-card { background: var(--bg); color: var(--ink); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-menu); }
@@ -257,7 +258,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 
 .woo-ins-series { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 10px; font: 600 15px/1.4 var(--font-sans); color: var(--ink); }
 .woo-ins-label { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: var(--radius-pill); background: var(--ink); color: var(--bg); font: 500 12px/1 var(--font-mono); }
 .woo-ins-all { margin-right: -12px; }
-.woo-ins-feat-title { margin: 0 0 12px; font: 400 clamp(28px, 2.6vw, 36px)/1.12 var(--font-display); letter-spacing: -0.01em; }
+.woo-ins-feat-title { margin: 0 0 12px; font: 400 clamp(26px, 2.5vw, 36px)/1.12 var(--font-display); letter-spacing: -0.01em; }
 .woo-ins-feat-title a { color: inherit; text-decoration: none; }
 .woo-ins-feat-title a:hover { text-decoration: underline; }
 .woo-ins-summary { margin: 0 0 20px; font-size: 16px; color: var(--ink-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) top / 100% round(down, 100% + 2px, 1lh) no-repeat; mask: linear-gradient(#000 0 0) top / 100% round(down, 100% + 2px, 1lh) no-repeat; } /* The mask hides a half-cut last line when the summary shrinks */

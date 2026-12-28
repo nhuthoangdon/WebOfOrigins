@@ -112,9 +112,9 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --text-display: 400 60px/1.05 var(--font-display); /* Page headline (h1), one per page. Fluid: clamp(36px, 4.2vw, 60px), tracking -0.02em. Balance the wrap. */
   --text-heading-1: 400 46px/1.1 var(--font-display); /* Section headings (h2). Fluid: clamp(30px, 3.2vw, 46px), tracking -0.012em. */
-  --text-heading-2: 400 30px/1.12 var(--font-display); /* Feature card and panel titles (h3); featured article title at clamp(28px, 2.6vw, 36px). */
-  --text-heading-3: 400 24px/1.2 var(--font-display); /* Item titles in three-up rows; mobile heading for floating panels (22px). */
-  --text-heading-4: 400 20px/1.25 var(--font-display); /* Compact card titles: article cards, CTA bar title (22px). */
+  --text-heading-2: 400 30px/1.12 var(--font-display); /* Feature card and panel titles (h3). Fluid: clamp(24px, 2.1vw, 30px); featured article title at clamp(26px, 2.5vw, 36px). */
+  --text-heading-3: 400 24px/1.2 var(--font-display); /* Item titles in three-up rows; floating panel title at clamp(22px, 1.8vw, 26px). */
+  --text-heading-4: 400 20px/1.25 var(--font-display); /* Compact card titles: article cards. Fluid: clamp(18px, 1.4vw, 20px); CTA bar title at clamp(20px, 1.55vw, 22px). */
   --text-lead: 400 18px/1.55 var(--font-sans); /* Hero intro paragraph beside the headline; ink-muted, max 46ch. */
   --text-body-lg: 400 17px/1.55 var(--font-sans); /* Section intros and feature card copy. */
   --text-body: 400 16px/1.55 var(--font-sans); /* Default body text. Max line length about 65ch. */

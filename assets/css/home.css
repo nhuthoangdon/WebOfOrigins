@@ -33,6 +33,10 @@
 .hm-map { border: 1px solid var(--ink); border-radius: var(--radius-md); background: var(--stage); overflow: hidden; }
 .hm-tb { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--panel); }
 .hm-form { position: relative; flex: 1 1 420px; min-width: 0; max-width: 560px; }
+.hm-form .woo-search input:focus-visible { outline-offset: 0; } /* the button is joined to the field, so the ring hugs it */
+/* Clear button: replaces the browser's own small x with a 44px press area. It shows on hover or focus, only when there is text. */
+.hm-form input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: var(--control-md); height: var(--control-md); margin: 0 -20px 0 0; background: var(--ink); cursor: pointer;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M5 5l10 10M15 5 5 15'/%3E%3C/svg%3E") center / 18px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M5 5l10 10M15 5 5 15'/%3E%3C/svg%3E") center / 18px no-repeat; }
 .hm-bt-ic { display: none; }
 .hm-starts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .hm-starts-l { margin-right: 2px; font-size: 13px; color: var(--ink-muted); }
@@ -80,7 +84,7 @@
 
 /* Floating panels over the stage */
 .hm-pop { position: absolute; left: 50%; top: 53%; transform: translate(-50%, -50%); width: min(540px, 100% - 32px); padding: 22px 20px 8px; }
-.hm-pop-h { margin: 0 0 6px; padding: 0 8px; font: 400 26px/1.15 var(--font-display); letter-spacing: -0.01em; }
+.hm-pop-h { margin: 0 0 6px; padding: 0 8px; font: 400 clamp(22px, 1.8vw, 26px)/1.15 var(--font-display); letter-spacing: -0.01em; }
 .hm-pop-p { margin: 0 0 12px; padding: 0 8px; font-size: 15px; color: var(--ink-muted); }
 .hm-tz-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .hm-tz-list li + li { border-top: 1px solid var(--line); }
@@ -100,7 +104,7 @@
 /* Call-to-action bar: the same in every state */
 .hm-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 16px 20px; border-top: 1px solid var(--line); background: var(--panel); }
 .hm-cta-copy { flex: 1 1 420px; min-width: 0; }
-.hm-cta-h { margin: 0 0 4px; font: 400 22px/1.25 var(--font-display); }
+.hm-cta-h { margin: 0 0 4px; font: 400 clamp(20px, 1.55vw, 22px)/1.25 var(--font-display); }
 .hm-cta-p { margin: 0; font-size: 15px; color: var(--ink-muted); }
 .hm-count { display: inline-block; min-width: 3ch; text-align: center; font-variant-numeric: tabular-nums; }
 .hm-cta-b { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -148,10 +152,9 @@
   .hm-map[data-state="selected"] .hm-gv { display: block; }
   .hm-pop, .hm-more { position: relative; left: auto; top: auto; bottom: auto; transform: none; width: auto; }
   .hm-pop { margin: 16px; padding: 20px 16px 8px; }
-  .hm-pop-h { font-size: 22px; }
-  .hm-tz { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .hm-tz { flex-direction: row; align-items: center; gap: 6px; }
   .hm-tz .h-chain { display: none; }
-  .hm-go { align-self: flex-end; }
+  .hm-go { align-self: center; }
   .hm-more { margin: 0 16px 16px; flex-direction: column; align-items: stretch; padding: 16px; }
   .hm-more .hm-more-a { align-self: flex-end; }
   .hm-cta { padding: 16px; gap: 16px; }

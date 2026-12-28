@@ -66,9 +66,9 @@ Three Google families, no others:
 
 **Lead-ins** (the short line above a section or panel heading, such as "Explore Data", "Browse", "Interactive map", "Ask AI"): IBM Plex Sans 600, 15px, in the text color (`ink`, or the inverse text on inverse panels), sentence case, 10–12px above the heading. Use one only where it names the page or section; don't add one above every heading.
 
-The scale is in the Typography section. Large sizes are fluid: `display` is `clamp(36px, 4.2vw, 60px)`, `heading-1` is `clamp(30px, 3.2vw, 46px)`. Keep body copy at 16px or above with lines under about 65 characters; the hero lead runs to 46ch.
+The scale is in the Typography section. Large sizes are fluid: `display` is `clamp(36px, 4.2vw, 60px)`, `heading-1` is `clamp(30px, 3.2vw, 46px)`. Titles on cards and panels are fluid too and reach full size at about the same width as `heading-1`, so they stay smaller than the section title at every width; their values are in the comments in `tokens.css`. Keep body copy at 16px or above with lines under about 65 characters; the hero lead runs to 46ch.
 
-On the homepage, a few titles sit between steps (teaser 26px, CTA bar 22px, featured article 36px). On new pages use the nearest scale step.
+On the homepage, a few titles sit between steps (at full size: teaser 26px, CTA bar 22px, featured article 36px). On new pages use the nearest scale step.
 
 ## Layout
 
@@ -121,7 +121,7 @@ Two ideas cover every control:
 | --- | --- | --- | --- | --- |
 | Hover | Swap, with a 2px `brand-edge` outline | 18% wash | Underline | 18% wash, outline in the text color |
 | Pressed | Swap, with 20% `brand` mixed into the fill | 34% wash | 2px underline | 34% wash |
-| Keyboard focus | 2px `focus` ring, 3px offset. The fill does not change | Same ring | Same ring | Same ring |
+| Keyboard focus | 2px `focus` ring, 3px offset (0 on the homepage search field, which is joined to its button). The fill does not change | Same ring | Same ring | Same ring |
 | Selected (`aria-pressed="true"`) | – | – | – | `ink` fill, `bg` icon or label. Hover mixes in 10% `bg`, pressed 20% |
 | Open (`aria-expanded="true"`) | – | 18% wash, such as the header Menu button | – | – |
 | Busy (`aria-busy="true"`) | A band of the label color at 20% travels left to right | Same band | Same band | Not used |
@@ -130,7 +130,7 @@ Two ideas cover every control:
 Rules:
 
 - **Underlines belong to text links and tertiary buttons only.** A button with a fill or an outline never underlines its label.
-- **An arrow or external icon after the label moves 3px right on hover.** An icon before the label (heart, menu) stays still. The label goes in a `<span>` with the icon right after it, as in the Button examples, or the movement does not apply.
+- **An arrow or external icon after the label moves 3px right on hover.** An icon before the label (heart, menu) stays still. The label goes in a `<span>` with the icon right after it, as in the Button examples, or the movement does not apply. The round arrow button on article cards moves the same way.
 - **Never use a dashed outline for disabled.** Dashed already means "+N more" on tags.
 - **Hover styles sit inside `@media (hover: hover)`**, so they don't stick after a tap. On touch screens the pressed state is the feedback.
 - **Color changes fade over 140ms; pressing is instant.** Under `prefers-reduced-motion` the fades, the arrow movement and the busy band stop, and busy shows as a still band.

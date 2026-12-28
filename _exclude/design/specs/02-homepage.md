@@ -70,7 +70,7 @@ The entry count in "Web of Origins maps N entries so far…" comes from the data
 
 ### Phone version
 
-- Landing: no web and no column heads. The panel sits in the flow, 16px from the edges; the shape chain is hidden and the arrow moves under each question at the right.
+- Landing: no web and no column heads. The panel sits in the flow, 16px from the edges; the shape chain is hidden and the arrow stays beside each question, at the right and centered.
 - Selected: the web turns vertical, products at the top. Grid 360 wide, 124px per level, only levels that have entries, level name at the left of each row, entries spread evenly.
 - The "This is only a preview" bar sits under the web in the flow, its button at the right.
 
